@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" fill="none">
+  <defs><clipPath id="counter"><path d="M0 0h1000v432H0z"/></clipPath></defs>
+  <g clip-path="url(#counter)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Aman: rolled sleeves, work apron and checked gamcha -->
+    <g stroke="#41372c" stroke-width="4">
+      <path d="M592 252q-39 11-52 40l-16 88q32 19 68 14l10-83 16 83q39 9 72-12l-15-84q-10-34-48-46" fill="#617b75"/>
+      <path d="M594 264q18 15 37 3l10 110q-24 13-47 0z" fill="#9b6847"/>
+      <path d="M595 260l-19 28 16 12 20-25m23-12 20 26-16 12-19-24" fill="#d9c3a1"/>
+      <path d="M572 285q-16 30-15 63l-12 22q-2 9 9 11l18-18 12-60" fill="#b97850"/>
+      <path d="M649 286q12 28 13 56l19 23q4 9-6 13l-22-15-22-54" fill="#b97850"/>
+      <path d="M596 212q0-35 30-39 33 2 34 39l-5 32q-9 21-31 22-24-3-31-25z" fill="#bd8058"/>
+      <path d="M594 213q-9-31 8-51 21-20 47-5 16 11 14 45l-8-7-8-19q-23 20-52 16z" fill="#302c27"/>
+      <path d="M607 216h3m27 0h3m-20 22q8 6 15 0" stroke="#4d392e" stroke-width="3"/>
+      <path d="M601 249q26 15 53-1" stroke="#efe2c9" stroke-width="7"/>
+      <path d="M658 250q24 26 19 86" stroke="#c8794d" stroke-width="12"/><path d="M657 267l14 4m-12 12 14 4m-12 12 14 4m-12 12 14 4" stroke="#e9d2aa" stroke-width="3"/>
+      <path d="M641 306q14 5 19 16" stroke="#e8d8bd" stroke-width="3"/>
+    </g>
+    <!-- Raghu Kaka: white kurta and familiar olive waistcoat -->
+    <g stroke="#473d31" stroke-width="4">
+      <path d="M782 261q-35 6-47 34l-13 94q43 22 84 2l3-80 10 83q43 13 75-11l-22-91q-12-27-46-31" fill="#e1d2b7"/>
+      <path d="M777 262q18 10 37-1l10 116q-21 9-42-1z" fill="#74805c"/>
+      <path d="M782 265l-18 25 17 12 18-22m19-14 22 26-17 13-20-25" fill="#e1d2b7"/>
+      <path d="M754 291q-14 31-10 61l-13 21q-2 10 9 11l20-18 13-55m86-21q16 26 19 55l18 24q3 10-8 13l-22-16-23-51" fill="#bb805a"/>
+      <path d="M774 210q1-36 31-39 34 2 35 40l-6 30q-11 20-32 21-24-3-31-25z" fill="#c38a63"/>
+      <path d="M771 212q-11-32 9-54 23-19 50 0 14 12 12 44l-8-6q-8-20-17-25-17 16-45 12z" fill="#d1c5a9"/>
+      <path d="M769 229q12 22 35 22 22-2 33-25-3 34-27 44-27-3-41-41" fill="#d5c6a7"/>
+      <path d="M788 214h3m28 0h3m-19 10q7 5 14 0" stroke="#574536" stroke-width="3"/>
+      <path d="M790 281q10 9 18 1m9 3q11 7 18-1" stroke="#d3c39f" stroke-width="3"/>
+      <path d="M812 300v37m-20-19h31" stroke="#c2ad89" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" fill="none">
+  <defs>
+    <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#efcf9a"/><stop offset=".58" stop-color="#d9a96f"/><stop offset="1" stop-color="#9b6848"/></linearGradient>
+    <linearGradient id="plaster" x2="0" y2="1"><stop stop-color="#c7895e"/><stop offset="1" stop-color="#9c6046"/></linearGradient>
+    <linearGradient id="green" x2=".7" y2="1"><stop stop-color="#78906a"/><stop offset="1" stop-color="#526b4d"/></linearGradient>
+    <linearGradient id="copper" x2="1" y2=".8"><stop stop-color="#e5b76c"/><stop offset=".5" stop-color="#b7703e"/><stop offset="1" stop-color="#824831"/></linearGradient>
+    <pattern id="brick" width="58" height="27" patternUnits="userSpaceOnUse"><path d="M0 26.5H58M28 0V13M0 13.5H58M8 14v12" stroke="#754d3e" stroke-opacity=".22" stroke-width="1.5"/></pattern>
+    <pattern id="awning" width="46" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h23v12H0z" fill="#e7c997"/><path d="M23 0h23v12H23z" fill="#a64f3e"/></pattern>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values=".24 0 0 0 .5 .24 0 0 0 .38 .24 0 0 0 .2 0 0 0 .09 0"/></filter>
+  </defs>
+  <path fill="url(#dawn)" d="M0 0h1000v560H0z"/>
+  <circle cx="160" cy="105" r="60" fill="#f4dba6" opacity=".67"/><path d="M160 20v-15m0 200v-15m-85-85H55m210 0h-20M98 43 86 31m148 148-12-12m0-124 12-12M98 167l-12 12" stroke="#f4dba6" stroke-width="3" opacity=".5"/>
+  <path d="M0 194 90 115l42 30 88-91 88 70 72-50 98 82 72-56 101 89 84-94 81 68 112-106 82 68v189H0z" fill="#b87653" opacity=".7"/>
+  <path d="M0 211 97 135l44 25 83-76 83 67 73-43 94 79 74-54 98 79 88-81 78 53 107-91 81 65" stroke="#784c3b" stroke-opacity=".35" stroke-width="5"/>
+  <path d="M0 0h1000v328H0z" fill="url(#brick)" opacity=".8"/>
+  <path d="M116 335V151q0-48 49-48h665q52 0 52 52v180" fill="url(#plaster)" stroke="#714b3b" stroke-width="9"/>
+  <path d="M177 326V187q0-52 52-52h535q57 0 57 55v136" fill="#354a3a" stroke="#e1bd85" stroke-width="10"/>
+  <path d="M191 293V193q0-40 40-40h529q44 0 44 42v99" fill="#314536"/>
+  <path d="M167 181q0-68 64-68h535q69 0 69 69" stroke="#e0b97f" stroke-width="10"/>
+  <path d="M158 188h692l-15 69q-4 14-20 14H194q-15 0-20-15z" fill="url(#awning)" stroke="#694536" stroke-width="5"/>
+  <path d="M171 185h669" stroke="#f0dcb4" stroke-width="5"/>
+  <path d="M296 99V49h402v50" fill="#ead5ad" stroke="#674835" stroke-width="7"/>
+  <path d="M312 65h370v22H312z" fill="#53634b"/><text x="497" y="82" text-anchor="middle" fill="#f6e7c6" font-family="Georgia,serif" font-size="17" letter-spacing="3">LAKSHMI TEA STALL</text>
+  <path d="M221 292h604v35H221z" fill="#89704d"/><path d="M221 292h604v8H221z" fill="#d3ad75"/>
+  <path d="M245 223h135v9H245zm376-18h164v9H621z" fill="#a77c4e"/>
+  <g stroke="#604a35" stroke-width="3"><path d="M257 183h35v39h-35z" fill="#b8844f"/><path d="M301 175h32v47h-32z" fill="#d0b57c"/><path d="M342 189h25v33h-25z" fill="#a55f3f"/><path d="M640 164h37v55h-37z" fill="#d2ba86"/><path d="M686 178h32v41h-32z" fill="#b6754c"/><path d="M726 159h42v60h-42z" fill="#bca16c"/></g>
+  <g fill="#a35f3e" opacity=".8"><path d="M257 199h35v4h-35zm44-4h32v4h-32zm339-8h37v4h-37zm46 5h32v4h-32zm40-10h42v4h-42z"/></g>
+  <g stroke="#d7c7a6" stroke-width="4" fill="#b7aa8d"><path d="M400 273h53l-4 15h-45z"/><path d="M410 288v13m32-13v13"/><path d="M468 268h39l-5 20h-29z"/><path d="M475 288v13m25-13v13"/></g>
+  <g><path d="M526 273q0-15 18-15t18 15l-3 18h-30z" fill="url(#copper)" stroke="#5f4636" stroke-width="3"/><path d="M533 257q1-16 11-16t11 16m-2 17q19-11 24 1l-12 10" stroke="#5f4636" stroke-width="4" stroke-linecap="round"/><path d="M530 276h33" stroke="#f3d48f" stroke-width="3"/><path d="M532 295h26" stroke="#61452e" stroke-width="4"/></g>
+  <path d="M535 301q9 7 18 0" stroke="#ecbb65" stroke-width="4" stroke-linecap="round"/>
+  <path d="M584 278q10-24 20 0v14h-20z" fill="#8c6746" stroke="#563f31" stroke-width="3"/><path d="M590 276v-13m8 13v-17" stroke="#e2c18a" stroke-width="3"/>
+  <path d="M0 337h1000v223H0z" fill="#b67c52"/><path d="M0 337h1000v223H0z" fill="url(#brick)" opacity=".65"/><path d="M0 429q174-23 351 0t340 0q164-16 309 0v131H0z" fill="#cfaa75"/><path d="M0 435q190-23 370 0t340 0q168-18 290 0" stroke="#79543e" stroke-width="7"/>
+  <path d="M0 503q250-26 493 0t507 0v57H0z" fill="#76513c"/><path d="M0 514q250-24 493 0t507 0" stroke="#dbb27c" stroke-width="5"/>
+  <path d="M92 437v80m35-80v80m-48-43h61" stroke="#74523c" stroke-width="8"/><path d="M818 437v80m35-80v80m-50-43h62" stroke="#74523c" stroke-width="8"/>
+  <path d="M904 350q21-49 42 0l-8 45h-27z" fill="#907451" stroke="#594635" stroke-width="4"/><path d="M925 349v-53" stroke="#594635" stroke-width="4"/><path d="M925 313q-34-23-43-57 35 3 49 32m-7-8q29-39 61-42-3 37-44 56" fill="#58724d" stroke="#455c42" stroke-width="4"/>
+  <path d="M0 0h1000v560H0z" filter="url(#paper)" opacity=".23" style="mix-blend-mode:soft-light"/>
+</svg>
