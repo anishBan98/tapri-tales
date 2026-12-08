@@ -539,6 +539,8 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
 .home-nav a:hover { color: #a8442e; }
 .story-home .start-top { position: relative; border-bottom: 2px solid #9f875f; }
 .story-home .start-top::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: repeating-linear-gradient(90deg, #a8442e 0 4px, transparent 4px 9px, #bd914a 9px 11px, transparent 11px 15px); }
+.story-home .hero-copy h1 { color: #303d50; font-family: 'Yatra One', 'Mukta', sans-serif; font-size: clamp(60px, 6.5vw, 92px); letter-spacing: .005em; }
+.story-home .hero-copy h1 em { color: #a8442e; font-family: 'Yatra One', 'Mukta', sans-serif; }
 .hero-art.home-scene { outline: 4px solid #ead9ad; outline-offset: -9px; }
 .story-copy-home h2, .how-section h2 { font-family: 'Yatra One', sans-serif; }
 .story-vignettes article::before, .day-step::before { color: #a8442e; }
