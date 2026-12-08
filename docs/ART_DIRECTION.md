@@ -3,8 +3,10 @@
 ## Locked art direction
 - Nostalgic, hand-painted 2D Indian storybook illustration.
 - Gulabganj is a coherent North Indian bazaar town in 2001.
-- Warm, earthy palette: ochre, terracotta, faded green, cream and muted blue.
-- Clean compositions, distinct silhouettes and generous negative space; avoid clutter and caricature.
+- A tactile board-game language rooted in Gulabganj: antique ivory stock, indigo ink, vermilion seals, brass rules, block-print borders and hand-lettered shop signs.
+- The map is the hero surface during the bazaar phase. Story sits left, the largest possible neighborhood board sits center, and location actions / daily choices sit right.
+- Use custom Yatra One display lettering, Mukta for readable UI, and Kalam for diary asides.
+- Detailed painted landmarks stay readable under small game pieces; motifs frame the story and never obscure the board.
 - Lakshmi Tea Stall is a tiny permanent shopfront recess in an old bazaar wall, never a café or large roadside cart.
 
 ## Production asset groups
@@ -22,4 +24,4 @@
 - Keep art assets separate from React interface code; Phaser loads atlases by scene.
 
 ## Current art status
-The home page now uses original, hand-authored SVG scene and character art (`public/assets/gulabganj-stall.svg` and `public/assets/gulabganj-characters.svg`) composed for the locked tiny shopfront. The same assets run in Phaser with responsive idle motion, kettle steam, warm dust, sun glow, campaign rain, dusk grading and tap ripples. Earlier generated studies remain in the local `docs/art-source/` design archive and are excluded from the public source repository and runtime. This authored vector pass establishes the composition; the locked final art direction remains hand-painted 2D storybook art and still needs human art-direction and cultural review. The other locations, cast, food/props, expressive poses and soundscape are open.
+The runtime combines hand-painted original scene illustrations, a new top-down Gulabganj board, an illustrated Aman pawn, and portrait art for six recurring neighbors. The board image is aligned to the six named locations and carries its own block-print frame; CSS adds a restrained ticket / jaali motif to the interface. Local display fonts are bundled. Phaser retains steam, ambient light and weather motion for the stall. These are integrated visual prototypes that need human art-direction and cultural review before a final art lock. Full character pose/expression sets, additional location scenes, food and prop atlases, and the soundscape remain open.

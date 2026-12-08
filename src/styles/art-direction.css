@@ -222,7 +222,7 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
   letter-spacing: .01em;
 }
 .board-map {
-  background: #f0e4c8 url('/assets/gulabganj-board-map-v2.jpg') center / cover no-repeat;
+  background: #f0e4c8 url('/assets/gulabganj-board-map-v3.jpg') center / cover no-repeat;
   border: 1px solid #b7a274;
   box-shadow: inset 0 0 0 5px #f7efd080, 2px 3px 0 #d5c49d;
 }
@@ -335,18 +335,14 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
 .board-play-view .board-heading p { font-size: 11px; }
 .board-map-play { min-height: 470px; height: clamp(470px, 62vh, 820px); flex: 1; background-size: cover; }
 .board-map-play::before { z-index: 0; }
-.board-map-play .board-routes { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.board-map-play .board-routes path { fill: none; stroke: #a28c64; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 2 5; opacity: .66; vector-effect: non-scaling-stroke; }
-.board-map-play .board-routes path + path { stroke-width: 5; opacity: .5; }
+.board-map-play .board-routes { display: none; }
 .board-map-play .board-pin { z-index: 2; transform: translate(-50%, -50%); }
 .board-map-play .board-pin:hover, .board-map-play .board-pin.selected { transform: translate(-50%, -55%) scale(1.07); }
 .board-map-play .board-pin.has-pawn > span { outline: 2px solid #f5ecd5; outline-offset: 2px; }
-.pawn-marker { position: absolute; top: -30px; left: 50%; width: 29px; height: 34px; transform: translateX(-50%); display: grid; place-items: start center; filter: drop-shadow(0 2px 1px #48372566); animation: pawn-hop 1.8s ease-in-out infinite; }
-.pawn-marker::before { content: ''; position: absolute; bottom: 0; left: 4px; width: 21px; height: 21px; border: 2px solid #f8edcf; border-radius: 50% 50% 3px 3px; background: #ae4a30; box-shadow: 0 2px 0 #783923; }
-.pawn-marker span { z-index: 1; color: #fff0cf; font: 13px/21px 'Yatra One', sans-serif; }
+.pawn-token { position: absolute; z-index: 4; width: 76px; height: 76px; object-fit: contain; transform: translate(-50%, -100%); filter: drop-shadow(0 3px 2px #38281d70); transition: left .58s cubic-bezier(.2,.82,.25,1), top .58s cubic-bezier(.2,.82,.25,1); pointer-events: none; }
 @keyframes pawn-hop { 0%, 80%, 100% { transform: translate(-50%, 0); } 88% { transform: translate(-50%, -5px); } }
 .board-map-key { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; padding: 6px 9px; color: #3b3e3a; background: #f7efd9ed; border: 1px solid #bfae87; font-size: 10px; box-shadow: 1px 2px 0 #80694335; }
-.pawn-key { display: grid; place-items: center; width: 19px; height: 19px; background: #a64b31; color: #fff0cf; font: 11px 'Yatra One', sans-serif; font-style: normal; }
+.pawn-key { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50% 50% 2px 2px; background: #303d50; color: #f4e3b9; font: 11px 'Yatra One', sans-serif; font-style: normal; }
 .board-map-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 10px; color: #554e43; font: 11px 'Kalam', cursive; }
 .board-map-footer > span { display: inline-flex; align-items: center; gap: 5px; }
 .board-map-footer i { width: 9px; height: 9px; display: inline-block; background: #a64b31; }
@@ -361,6 +357,12 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
 .board-action-scene { margin: 7px 0; color: #57544b; font-size: 11px; line-height: 1.5; }
 .board-action-card .move-rule { margin: 10px 0; }
 .board-action-card .move-contact { padding: 7px; font-size: 10px; }
+.contact-portrait { display: flex; align-items: center; gap: 10px; min-height: 72px; margin-top: 10px; padding: 6px; border: 1px solid #b79d69; background: #eee1bf; box-shadow: inset 0 0 0 2px #f7edcf; }
+.contact-portrait img { width: 58px; height: 58px; flex: 0 0 auto; object-fit: cover; object-position: center 32%; border: 1px solid #9e8354; box-shadow: 1px 2px 0 #6f593a44; filter: saturate(.9); }
+.contact-portrait > span { display: flex; flex-direction: column; gap: 2px; }
+.contact-portrait small { color: #896542; font-size: 8px; letter-spacing: .1em; }
+.contact-portrait strong { color: #303d50; font: 15px 'Yatra One', sans-serif; }
+.contact-portrait i { color: #68604e; font: 11px 'Kalam', cursive; }
 .board-action-card .move-button { margin-top: 10px; padding: 10px; font-size: 11px; }
 .board-action-card .move-hint { font-size: 10px; }
 .board-choice-card h3 { margin: 7px 0 4px; color: #293345; font-size: 15px; line-height: 1.25; }
@@ -405,5 +407,144 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
   .board-map-footer .map-coordinate { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pawn-marker { animation: none; }
+  .pawn-token { transition: none; }
+}
+
+/* Gulabganj's board borrows its ornament from block prints and old rail tickets. */
+.board-play-layout {
+  --board-indigo: #303d50;
+  --board-vermilion: #a8442e;
+  --board-brass: #bd914a;
+}
+.board-play-layout .stage-topline { align-items: center; padding: 0 2px 9px; border-bottom: 1px solid #bba77d; }
+.board-play-layout .stage-topline h1 { color: var(--board-indigo); font-size: 27px; }
+.board-play-layout .stage-topline .eyebrow { color: var(--board-vermilion); }
+.board-play-layout .action-points { padding: 5px 12px; border: 1px solid #bba77d; background: #e6d8b5; box-shadow: 2px 2px 0 #c9b98f; }
+.board-play-layout .action-pips span { border: 1px solid #b5a37c; border-radius: 0; }
+.board-play-layout .action-pips span.available { background: var(--board-vermilion); border-color: var(--board-vermilion); box-shadow: 0 1px 0 #722e21; }
+.board-story-panel { position: relative; overflow: hidden; border: 1px solid #a88f63; border-left: 1px solid #a88f63; padding: 18px 14px 14px; background-color: #f6edda; background-image: radial-gradient(circle at 8px 8px, #9f46200b 1.4px, transparent 1.6px); background-size: 16px 16px; box-shadow: 3px 4px 0 #d5c49b, inset 4px 0 #a8442e; }
+.board-story-panel::before { content: '❧'; position: absolute; top: 3px; right: 8px; color: #a8442e66; font: 27px/1 Georgia, serif; }
+.board-story-panel::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 6px; background: repeating-linear-gradient(180deg, #b58a49 0 2px, transparent 2px 6px); opacity: .6; }
+.board-story-panel > .eyebrow { color: #a8442e; font-size: 9px; letter-spacing: .1em; }
+.board-story-panel h2 { color: #303d50; font-size: 22px; }
+.board-story-panel h3 { color: #903c2d; font-size: 15px; }
+.board-story-panel > p { color: #504c43; font-size: 11px; }
+.board-story-panel > p.board-story-prose { color: #615847; font-size: 14px; }
+.board-campaign-line { padding-bottom: 9px; border-bottom: 1px dashed #b5a37c; color: #69563d !important; font: 11px 'Yatra One', sans-serif; }
+.board-campaign-line span { padding: 0 4px; color: #a8442e; }
+.board-cast { padding: 10px 0 4px; border-top: 1px solid #cdbd98; }
+.board-cast > .eyebrow { color: #796544; font-size: 8px; }
+.board-cast > div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.board-cast > div > span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border: 1px solid #cfbf98; background: #efe3c6; color: #665a47; font-size: 9px; }
+.board-cast > div > span.known { color: #3f6549; border-color: #8b9a72; }
+.board-cast i { color: #a8442e; font-size: 8px; font-style: normal; }
+.story-location, .board-result { border-color: #cdbd98; background-color: #efe2c3; }
+.story-location { border-left: 2px solid #bd914a; }
+.story-location .eyebrow { color: #8a6039; }
+.story-location strong { color: #303d50; font-family: 'Yatra One', sans-serif; }
+.board-result { border-left: 2px solid #617650; }
+.board-result .eyebrow { color: #506845; }
+.board-day-track { padding-top: 10px; border-top: 1px solid #cdbd98; }
+.board-day-track .eyebrow { color: #796544; }
+.board-day-track .day-dots span { height: 6px; border-radius: 0; }
+.board-day-track .day-dots span.current { background: #a8442e; box-shadow: 0 1px 0 #702d20; }
+.board-day-track .day-dots span.past { background: #617650; }
+.board-day-track small { color: #605747; }
+.board-play-view { position: relative; overflow: hidden; border: 1px solid #9f875f; background-color: #e8dbb9; background-image: radial-gradient(#5e513711 .7px, transparent .9px), linear-gradient(135deg, #f3e8cd, #e6d8b4); box-shadow: 3px 4px 0 #c8b78d, 0 12px 26px #53412616, inset 0 0 0 4px #f3e8c966; }
+.board-play-view::before { content: ''; position: absolute; z-index: 4; inset: 5px; border: 1px solid #9a805437; pointer-events: none; background: radial-gradient(circle at 0 0, #a8442e 0 2px, transparent 2.6px), radial-gradient(circle at 100% 0, #a8442e 0 2px, transparent 2.6px), radial-gradient(circle at 0 100%, #a8442e 0 2px, transparent 2.6px), radial-gradient(circle at 100% 100%, #a8442e 0 2px, transparent 2.6px); }
+.board-play-view > * { position: relative; z-index: 1; }
+.board-play-view .board-heading { padding: 2px 4px 10px; border-bottom: 1px solid #b6a277; }
+.board-play-view .board-heading h2 { color: #303d50; }
+.board-play-view .board-heading .eyebrow { color: #a8442e; }
+.board-turn { position: relative; padding: 8px 12px; color: #803b2c; border: 1px double #ad8c56; background-color: #f7edcf; box-shadow: 1px 2px 0 #c4b188; font: 13px 'Yatra One', sans-serif; }
+.board-turn::before, .board-turn::after { content: '✦'; position: absolute; top: 50%; transform: translateY(-50%); color: #aa8445; font-size: 9px; }
+.board-turn::before { left: 3px; }.board-turn::after { right: 3px; }
+.board-phase-track { display: flex; align-items: center; justify-content: center; gap: 0; margin: 1px 0 12px; padding: 8px 10px; border: 1px solid #b9a477; background: repeating-linear-gradient(90deg, #f4e9cb 0 12px, #efe2c1 12px 24px); box-shadow: inset 0 0 0 2px #faf1d9; }
+.board-phase-track > div { display: flex; align-items: center; gap: 6px; padding: 0 clamp(6px,1.3vw,18px); color: #837458; font: 11px 'Yatra One', sans-serif; }
+.board-phase-track > div + div { border-left: 1px dashed #b5a37c; }
+.board-phase-track i { display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid #a99265; border-radius: 50%; background: #f7edcf; color: #796343; font: 10px 'Kalam', cursive; font-style: normal; }
+.board-phase-track > div.current { color: #963f2d; }
+.board-phase-track > div.current i { border-color: #903d2b; background: #a8442e; color: #fff1d1; box-shadow: 0 0 0 3px #dbca9e; }
+.board-phase-track > div.past i { border-color: #64724d; background: #64724d; color: #fff1d1; }
+.board-map-play { border: 2px solid #9f875f; outline: 1px solid #f7edcf; outline-offset: -5px; box-shadow: 0 3px 0 #c4b188, inset 0 0 36px #856b3e18; }
+.board-map-play::before { inset: 9px; border: 1px solid #6d573642; box-shadow: inset 0 0 0 3px #f5eac844; }
+.board-map-play .board-pin > span { border: 2px solid #f4e7c4; background: #a8442e; box-shadow: 0 2px 0 #6e3024, 1px 4px 8px #352a1c4d; }
+.board-map-play .board-pin.selected > span { border-color: #f5ebcc; background: #526746; box-shadow: 0 2px 0 #37472f, 0 0 0 4px #d9c99f, 0 0 0 6px #526746; }
+.board-map-play .board-pin small { border-color: #a48a5b; background: #f5e9ca; box-shadow: 1px 2px 0 #68523555; color: #303d50; }
+.pawn-token { width: 68px; height: 68px; }
+.board-map-key { border: 1px double #9e8558; background-color: #f3e8ca; box-shadow: 2px 3px 0 #76603f49; color: #303d50; font: 11px 'Yatra One', sans-serif; }
+.pawn-key { border-radius: 50% 50% 2px 2px; background: #303d50; }
+.board-map-footer { padding: 6px 7px 0; border-top: 1px dashed #a99265; }
+.board-map-footer .legend-open { background: #a8442e; }
+.board-map-footer .legend-visited { background: #526746; }
+.board-map-footer .legend-locked { background: #898477; }
+.board-action-card { position: relative; border: 1px solid #a88f63; border-left: 1px solid #a88f63; background-color: #f6edda; background-image: repeating-linear-gradient(135deg, #bd914a08 0 2px, transparent 2px 7px); box-shadow: 3px 4px 0 #d5c49b; }
+.board-action-card::before { content: '✧'; position: absolute; top: 6px; right: 9px; color: #a8442e; font-size: 16px; }
+.board-action-card > .eyebrow { color: #a8442e; letter-spacing: .1em; }
+.board-action-card h2, .board-choice-card h3 { color: #303d50; }
+.board-action-card .move-card-icon { border: 1px solid #b59a67; border-radius: 2px; background: #eadab5; box-shadow: inset 0 0 0 2px #f5eaca; color: #a8442e; }
+.board-action-card .move-button { border: 1px solid #723324; background: #a8442e; box-shadow: 0 3px 0 #743525, inset 0 1px #d07d59; }
+.board-action-card .move-button:hover:not(:disabled) { background: #883b2a; }
+.board-choice { border-color: #b8a276; background-color: #f4e9cb; background-image: radial-gradient(circle at 4px 4px, #a8442e15 1px, transparent 1.2px); background-size: 9px 9px; box-shadow: 1px 2px 0 #d2c198; }
+.board-choice:hover:not(:disabled) { border-color: #a8442e; background-color: #fbf0d0; }
+.choice-number { display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid #b49965; border-radius: 50%; background: #f8edcf; color: #a8442e; }
+.board-choice strong { color: #303d50; font-family: 'Yatra One', sans-serif; font-size: 12px; }
+.board-choice small { color: #5d574c; }
+.board-choice em { color: #6e664f; }
+.board-resources { border-color: #a88f63; background-color: #e8d9b4; box-shadow: 2px 3px 0 #d5c49b; }
+.board-resources > .eyebrow { color: #7e422f; }
+.board-resources > div svg { color: #a8442e; }
+.game-shell { position: relative; max-width: 1840px; background-image: radial-gradient(circle at 1px 1px, #8b704015 1px, transparent 1.4px); background-size: 12px 12px; }
+.game-header { position: relative; border-bottom: 2px solid #aa9160; background: linear-gradient(180deg, #efe4c7, #f3e9d1); }
+.game-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: repeating-linear-gradient(90deg, #a8442e 0 4px, transparent 4px 9px, #bd914a 9px 11px, transparent 11px 15px); }
+.brand-mark.compact .brand-icon { position: relative; border: 1px solid #aa8750; border-radius: 50%; background: #e8d5a8; box-shadow: inset 0 0 0 2px #f6eccc, 0 2px 0 #aa9160; }
+.brand-mark.compact .brand-icon::after { content: '✦'; position: absolute; right: -5px; top: -4px; color: #a8442e; font-size: 9px; }
+.brand-name > span { color: #303d50; font: 15px 'Yatra One', sans-serif; letter-spacing: .07em; }
+.header-centre { padding: 6px 11px; border: 1px solid #b6a277; background: #e8dbbb; box-shadow: 1px 2px 0 #c5b48b; }
+.day-label { color: #303d50; font: 13px 'Yatra One', sans-serif; letter-spacing: .04em; }
+.day-label span { color: #76664c; font: 11px 'Mukta', sans-serif; }
+.icon-button { border: 1px solid #aa9160; border-radius: 2px; background: #f3e8ca; box-shadow: 1px 2px 0 #c5b48b; color: #303d50; }
+.icon-button:hover { background: #e6d4a6; color: #a8442e; }
+.main-nav { padding: 6px; border: 1px solid #bba77d; background: #e8dcbd; box-shadow: 2px 3px 0 #d5c49b; }
+.main-nav button { position: relative; border-radius: 1px; color: #4b5050; font-family: 'Yatra One', sans-serif; font-size: 12px; }
+.main-nav button.active { background-color: #303d50; color: #f5e9c7; box-shadow: inset 3px 0 #c74f35, 0 2px 0 #1d2835; }
+.main-nav button.active svg { color: #e7c66f; }
+.main-nav button:hover:not(.active) { background: #f3e8ca; color: #a8442e; }
+.campaign-chip { position: relative; border: 1px solid #a88f63; background-color: #e9ddb9; background-image: repeating-linear-gradient(135deg, #a8442e08 0 2px, transparent 2px 8px); box-shadow: 2px 3px 0 #d5c49b; }
+.campaign-chip::before { content: '✦'; position: absolute; top: 7px; right: 9px; color: #a8442e; }
+.campaign-chip .eyebrow { color: #a8442e; }
+.campaign-chip strong { color: #303d50; }
+.phase-panel, .diary-card, .people-card { border-radius: 2px; box-shadow: 3px 4px 0 #d5c49b; }
+.phase-panel { border-color: #ad9668; background-color: #f7efd9; background-image: repeating-linear-gradient(180deg, transparent 0 35px, #8f795012 36px, transparent 37px); }
+.phase-panel .eyebrow, .panel-heading .eyebrow { color: #9d432f; }
+.phase-panel h2, .phase-panel .decision-main strong, .phase-panel .ending-panel h2 { color: #303d50; }
+.phase-icon { border: 1px solid #b79b63; border-radius: 2px; background: #e8d8b1; box-shadow: inset 0 0 0 2px #f5e9c7; color: #a8442e; }
+.decision-card { border-radius: 1px; border-color: #c4b184; background: #f8efd8; box-shadow: 1px 2px 0 #d8c99f; }
+.decision-card:hover:not(:disabled) { border-color: #a8442e; background: #fff3d6; transform: translateY(-1px); }
+.played-banner { border: 1px solid #9ba27e; border-left: 3px solid #64724d; border-radius: 1px; background: #e7e8d4; color: #40533d; }
+.toast { border: 1px solid #e2c982; border-radius: 1px; background: #303d50; box-shadow: 3px 4px 0 #1f2938; font: 13px 'Mukta', sans-serif; }
+.game-footer { border-top: 1px solid #aa9160; color: #765e3b; }
+.game-footer span:first-child { color: #a8442e; font-family: 'Yatra One', sans-serif; }
+.rail-day { border-color: #bba77d; }
+.day-dots span { border-radius: 0; }
+.back-link { color: #755c3e; font-family: 'Kalam', cursive; font-size: 12px; }
+.resource-card, .right-note { border-radius: 2px; box-shadow: 2px 3px 0 #d5c49b; }
+.right-note { background-color: #f6edda; }
+.ending-panel .ending-stamp { border-radius: 1px; border-color: #a88f63; color: #a8442e; font-family: 'Yatra One', sans-serif; }
+.campaign-card, .story-vignettes article, .day-step { border-radius: 1px; }
+.campaign-card { box-shadow: 2px 3px 0 #d4c397; }
+.campaign-card:hover { transform: translate(-1px, -2px); box-shadow: 4px 6px 0 #c5b48b; }
+.campaign-select, .campaign-theme { color: #893e2c; }
+.button:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 #723324; }
+.home-nav a:hover { color: #a8442e; }
+.story-home .start-top { position: relative; border-bottom: 2px solid #9f875f; }
+.story-home .start-top::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: repeating-linear-gradient(90deg, #a8442e 0 4px, transparent 4px 9px, #bd914a 9px 11px, transparent 11px 15px); }
+.hero-art.home-scene { outline: 4px solid #ead9ad; outline-offset: -9px; }
+.story-copy-home h2, .how-section h2 { font-family: 'Yatra One', sans-serif; }
+.story-vignettes article::before, .day-step::before { color: #a8442e; }
+@media (max-width: 760px) {
+  .board-phase-track { justify-content: space-between; padding: 7px 4px; }
+  .board-phase-track > div { gap: 4px; padding: 0 5px; font-size: 9px; }
+  .board-phase-track i { width: 18px; height: 18px; }
+  .board-story-panel::before { font-size: 22px; }
 }

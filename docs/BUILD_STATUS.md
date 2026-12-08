@@ -2,25 +2,26 @@
 
 ## Implemented in source
 - React/TypeScript application shell with campaign selection and Tapri, Gulabganj, and Diary views.
-- Story-led scrolling home with original vector scene art, custom Aman/Raghu Kaka illustration, animated steam/stirring, story and how-to-play sections, and campaign selection. Phaser reuses the scene art with character idle motion, kettle steam, ambient light/dust, campaign rain, dusk grading and tap ripples. Original authored SVGs are in runtime; generated exploration sources are archived only.
+- Story-led home with custom Yatra One / Mukta / Kalam typography, hand-painted stall and six campaign illustrations, animated steam/stirring, story and how-to-play sections, and campaign selection. Phaser uses the painted stall with kettle steam, ambient light/dust, campaign rain, dusk grading and tap ripples.
 - Six five-day campaign definitions with authored daily scenes and choices, plus campaign-specific ending resolution and separate ambition evaluation.
 - Deterministic reducer for phase rules, cash, inventory, ingredient restocking and sugar-aware chai recipes, bounded menu pricing, action points, relationships, memories, board visits, story flags, service settlement, and campaign resolution.
 - Morning menu price and demand desk with action cost, campaign context, unit margin, and price-based chai revenue.
 - Per-campaign Dexie/IndexedDB save/load and schema migration, filtered local saves, and all-or-nothing validated JSON archive import.
-- Phaser is dynamically loaded only when the gameplay scene mounts.
+- A custom top-down Gulabganj game board is the explore-phase play surface, with an illustrated Aman pawn that moves between locations, location-specific situations and neighbor portraits, daily choices, a five-day story track and a four-phase day ribbon. Phaser is dynamically loaded only when the tapri scene mounts.
 - Package lockfile and Vercel `npm ci` installation configuration.
 
 ## Verification performed
-- `npm ci` completed cleanly with zero reported vulnerabilities.
-- `npm run build` passed with strict TypeScript compilation and a Vite production build.
+- `npm run build` passed with strict TypeScript compilation and a Vite production build after the board-play implementation.
 - `npm test` passed: 22 tests across engine rules, campaign content, demand calculations, save validation, board visits, and six full five-day campaign simulations.
-- Initial app JavaScript is 346 KB minified (112 KB gzip); the deferred Phaser chunk is 1.48 MB minified (340 KB gzip). Vite flags the deferred Phaser chunk as larger than 500 KB.
-- Campaign branch tests continue to verify at least three distinct resolved ending titles per campaign.
+- Vite still flags the deferred Phaser chunk (~1.48 MB minified, ~340 KB gzip) as larger than 500 KB.
+- `git diff --check` passed for the current implementation.
 
 ## Not verified yet
-- Browser rendering, interaction, mobile layout, IndexedDB behavior, and end-to-end save/resume have not been smoke-tested. The embedded browser cannot reach this workspace's local server.
-- GitHub destination is confirmed as `anishBan98/tapri-tales` (the owner reports public visibility, and the user approved that visibility). No local Git repository exists yet, shell GitHub authentication is absent, and Vercel CLI authentication is not set up.
-- The custom vector art needs human art-direction and cultural review, then final hand-painted production art. Other locations, cast members, food/object illustrations, expressive animation poses, and audio remain open.
+- The new map, pawn, and portraits have not been visually inspected in a live browser. The embedded browser could not reach the local Vite server.
+- The current Vercel production URL still serves the earlier visual build; this art reset has not been deployed.
+- Direct `git push` could not resolve GitHub from this shell. The GitHub connector is available as a fallback for the already-authorized `anishBan98/tapri-tales` repository.
+- Vercel CLI is not on this shell PATH. Existing browser smoke checks apply only to the earlier production version, not this visual pass.
+- New art assets need human cultural and art-direction review. Full character pose sets, additional location scenes, food/prop atlases, and audio remain open.
 
 ## Release scope still open
-Integrated customer queues and orders, supplier terms, freshness/spoilage, remaining arcade activities, incident selection, complete character arcs and obligation tracking, accessibility controls, balance and browser QA, monitoring, privacy/release materials, and production deployment remain on the roadmap. The production build and automated suite pass, but this build is not ready for public release.
+Integrated customer queues and orders, supplier terms, freshness/spoilage, remaining arcade activities, incident selection, complete character arcs and obligation tracking, accessibility controls, balance and browser QA, monitoring, privacy/release materials, and final Vercel deployment remain open. The production build and automated suite pass, but this build is not ready for public release.

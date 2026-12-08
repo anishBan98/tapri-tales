@@ -7,8 +7,10 @@ All entries below are planned production assets unless marked `block-in`.
 | `env/lakshmi/exterior` | Environment | Hand-authored SVG | integrated prototype | Original custom vector scene at `public/assets/gulabganj-stall.svg`; built for the tiny recessed shopfront, period palette, and Phaser weather/light effects. Needs human art-direction and cultural review before final paint. |
 | `char/aman-raghu/scene` | Character | Hand-authored SVG | integrated prototype | Original scene layer at `public/assets/gulabganj-characters.svg`, composed for this stall rather than a stock portrait treatment. Separate expressions, poses and atlases remain planned. |
 | `concept/ai-art-study` | Reference only | PNG source | local archive only | Early generated exploration is retained in the local `docs/art-source/` design archive; it is excluded from runtime and the public source repository. |
-| `env/gulabganj/map` | Environment | WebP + location pins | planned | Six locations, compact illustrated board. |
-| `char/aman/neutral` | Character | Transparent PNG atlas | planned | Authored protagonist; no avatar creator at launch. |
+| `env/gulabganj/map` | Environment | Hand-painted JPEG + location pins | integrated prototype | `public/assets/gulabganj-board-map-v3.jpg`; six aligned neighborhoods and winding lanes in a block-print board frame. |
+| `char/aman/pawn` | Character / game piece | Transparent PNG | integrated prototype | `public/assets/aman-pawn-v1.png`; original illustrated piece animated between board locations. |
+| `char/neighbors/portraits` | Character | JPEG portraits | integrated prototype | `public/assets/portrait-*.jpg`; six original painted busts used by the location action panel. |
+| `char/aman/neutral` | Character | Transparent PNG atlas | planned | Full expression and action atlas; no avatar creator at launch. |
 | `char/raghu-kaka/expressions` | Character | Transparent PNG atlas | planned | Warm, measured, expressive eyes and posture. |
 | `char/sushila-kaki/expressions` | Character | Transparent PNG atlas | planned | Practical, brisk, quietly caring. |
 | `char/bunty/expressions` | Character | Transparent PNG atlas | planned | Youthful energy, cricket cues without caricature. |
