@@ -677,3 +677,113 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
   .shop-door { animation: none; }
   .button-primary, .board-action-card .move-button { transition: none; }
 }
+
+/* Full Gulabganj playfield, with the kissa and faisla as fold-away overlays. */
+.game-layout.board-play-layout {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100dvh - 84px);
+  padding: 0;
+  overflow: visible;
+}
+.board-play-layout .main-stage { display: block; width: 100%; min-width: 0; }
+.board-play-layout .stage-topline { display: none; }
+.board-play-layout .left-rail,
+.board-play-layout .right-rail {
+  position: absolute;
+  z-index: 12;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  width: min(300px, 25vw);
+  max-height: calc(100dvh - 160px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9c7c4c transparent;
+}
+.board-play-layout .left-rail { left: 12px; }
+.board-play-layout .right-rail { right: 12px; }
+.board-play-layout .campaign-chip { display: none; }
+.board-play-layout .main-nav { order: 0; display: flex; flex-direction: row; gap: 3px; margin: 0 0 8px; }
+.board-play-layout .main-nav button { justify-content: center; padding: 9px 5px; font-size: 12px; }
+.board-play-layout .board-story-panel { order: 1; margin: 0; }
+.board-play-layout .rail-bottom { display: none; }
+.board-play-layout .board-action-rail { gap: 10px; }
+.board-play-view { width: 100%; min-height: 0; padding: 0; overflow: visible; border: 0; background: transparent; box-shadow: none; }
+.board-play-view::before { display: none; }
+.board-play-view .board-heading { position: relative; z-index: 5; align-items: center; min-height: 56px; margin: 0 0 8px; padding: 0 3px; }
+.board-play-view .board-heading > div:first-child { padding-right: 12px; }
+.board-play-view .board-heading h2 { margin: 0 0 2px; font-size: 22px; }
+.board-play-view .board-heading p { margin: 0; font-size: 13px; }
+.board-pane-controls { display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex: 0 0 auto; }
+.shop-tab {
+  position: relative;
+  min-height: 37px;
+  padding: 8px 13px;
+  clip-path: polygon(2% 0, 98% 2%, 100% 15%, 98% 100%, 2% 97%, 0 12%);
+  background-color: #754326;
+  background-image: radial-gradient(circle at 8px 7px, #c2a879 0 1.3px, #35231b 1.6px 2.4px, transparent 2.8px), radial-gradient(circle at calc(100% - 8px) 7px, #c2a879 0 1.3px, #35231b 1.6px 2.4px, transparent 2.8px), linear-gradient(#86532e, #60391f);
+  color: #f6e5bf;
+  box-shadow: inset 0 1px #d39b62, inset 0 -2px #3c2419, 0 3px #382318;
+  font: 13px 'Yatra One', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.shop-tab:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.board-map-play { width: 100%; min-height: max(560px, calc(100dvh - 235px)); height: max(560px, calc(100dvh - 235px)); max-height: 1100px; flex: none; }
+.board-map-footer { min-height: 25px; font-size: 12px; }
+.board-play-layout .board-story-panel > p.board-story-prose { font-size: 16px; line-height: 1.52; }
+.board-play-layout .board-story-panel > .eyebrow,
+.board-play-layout .board-action-card > .eyebrow,
+.board-play-layout .board-cast > .eyebrow,
+.board-play-layout .story-location .eyebrow { font-size: 11px; letter-spacing: .055em; }
+.board-play-layout .board-story-panel h2 { font-size: 24px; }
+.board-play-layout .board-story-panel > p { font-size: 14px; }
+.board-play-layout .board-action-card h2 { font-size: 24px; }
+.board-play-layout .board-action-card .move-note,
+.board-play-layout .board-action-scene { font-size: 15px !important; line-height: 1.45; }
+.board-play-layout .contact-portrait { min-height: 78px; }
+.board-play-layout .contact-portrait img { width: 50px; height: 50px; }
+.board-play-layout .contact-portrait small { font-size: 10px; }
+.board-play-layout .contact-portrait strong { font-size: 17px; }
+.board-play-layout .contact-portrait i { font-size: 13px; }
+.board-play-layout .board-choice strong { font-size: 14px; }
+.board-play-layout .board-choice small { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; line-height: 1.42; }
+.board-play-layout .board-choice em { display: block; max-width: 100%; overflow: hidden; font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.board-play-layout .board-action-card .move-note { display: none; }
+.board-play-layout .board-action-card .move-button { font-size: 14px; }
+.board-play-layout.story-pane-closed .left-rail,
+.board-play-layout.action-pane-closed .right-rail { display: none !important; }
+.board-play-layout .left-rail[style*="display: none"],
+.board-play-layout .right-rail[style*="display: none"] { display: none !important; }
+@media (max-width: 1100px) {
+  .game-layout.board-play-layout { display: block; }
+  .board-play-layout .left-rail, .board-play-layout .right-rail { width: min(300px, 30vw); }
+}
+@media (max-width: 760px) {
+  .game-shell { width: 100%; max-width: 100%; padding: 0 12px; overflow-x: clip; }
+  .game-layout.board-play-layout { min-height: 0; }
+  .board-play-view .board-heading { align-items: flex-start; flex-direction: column; gap: 8px; padding: 0 2px 6px; }
+  .board-play-view .board-heading h2 { font-size: 21px; }
+  .board-play-view .board-heading p { font-size: 14px; }
+  .board-pane-controls { width: 100%; justify-content: flex-start; }
+  .shop-tab { min-height: 40px; font-size: 15px; }
+  .board-turn { margin-left: auto; }
+  .board-map-play { min-height: max(500px, calc(100dvh - 250px)); height: max(500px, calc(100dvh - 250px)); }
+  .board-play-layout .left-rail, .board-play-layout .right-rail { top: 112px; left: 50%; right: auto; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 170px); transform: translateX(-50%); }
+  .board-play-layout .main-nav button { min-height: 42px; font-size: 14px; }
+  .board-play-layout .board-story-panel { padding: 18px 16px; }
+  .board-play-layout .board-story-panel > p.board-story-prose { display: block; font-size: 16px; }
+  .board-play-layout .board-story-panel .story-location,
+  .board-play-layout .board-story-panel .board-day-track { display: block; }
+  .board-play-layout .board-choice { padding: 10px 8px; }
+  .board-play-layout .board-choice strong { font-size: 15px; }
+  .board-play-layout .board-choice small { font-size: 14px; }
+  .board-play-layout .board-choice em { max-height: 1.4em; font-size: 12px; }
+  .board-play-layout .board-action-card .move-note,
+  .board-play-layout .board-action-scene { font-size: 16px !important; }
+  .board-map-key { left: 8px; right: 8px; bottom: 8px; font-size: 12px; }
+  .board-map-footer { font-size: 11px; gap: 8px; }
+}
