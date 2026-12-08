@@ -333,13 +333,19 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
 .board-play-view .board-heading { margin-bottom: 12px; }
 .board-play-view .board-heading h2 { font-size: 21px; }
 .board-play-view .board-heading p { font-size: 11px; }
-.board-map-play { min-height: 470px; height: clamp(470px, 62vh, 820px); flex: 1; background-size: cover; }
+.board-map-play { min-height: 500px; height: clamp(500px, 68vh, 900px); flex: 1; background-size: 100% 100%; }
 .board-map-play::before { z-index: 0; }
-.board-map-play .board-routes { display: none; }
+.board-map-play .board-routes { display: block; position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.board-map-play .board-routes path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.board-map-play .board-routes .route-underlay { stroke: #f9edcf; stroke-width: 9px; opacity: .82; }
+.board-map-play .board-routes .route-dashes { stroke: #9d4933; stroke-width: 2px; stroke-dasharray: 1 9; opacity: .88; }
 .board-map-play .board-pin { z-index: 2; transform: translate(-50%, -50%); }
 .board-map-play .board-pin:hover, .board-map-play .board-pin.selected { transform: translate(-50%, -55%) scale(1.07); }
+.board-map-play .board-pin > span { width: 27px; height: 27px; font-size: 14px; }
+.board-map-play .board-pin small { padding: 2px 4px; font-size: 9px; }
+.board-map-play .board-pin i { width: 12px; height: 12px; right: 13px; font-size: 7px; }
 .board-map-play .board-pin.has-pawn > span { outline: 2px solid #f5ecd5; outline-offset: 2px; }
-.pawn-token { position: absolute; z-index: 4; width: 76px; height: 76px; object-fit: contain; transform: translate(-50%, -100%); filter: drop-shadow(0 3px 2px #38281d70); transition: left .58s cubic-bezier(.2,.82,.25,1), top .58s cubic-bezier(.2,.82,.25,1); pointer-events: none; }
+.pawn-token { position: absolute; z-index: 4; width: 56px; height: 56px; object-fit: contain; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 2px #38281d70); transition: left .58s cubic-bezier(.2,.82,.25,1), top .58s cubic-bezier(.2,.82,.25,1); pointer-events: none; }
 @keyframes pawn-hop { 0%, 80%, 100% { transform: translate(-50%, 0); } 88% { transform: translate(-50%, -5px); } }
 .board-map-key { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; padding: 6px 9px; color: #3b3e3a; background: #f7efd9ed; border: 1px solid #bfae87; font-size: 10px; box-shadow: 1px 2px 0 #80694335; }
 .pawn-key { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50% 50% 2px 2px; background: #303d50; color: #f4e3b9; font: 11px 'Yatra One', sans-serif; font-style: normal; }
@@ -471,7 +477,7 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
 .board-map-play .board-pin > span { border: 2px solid #f4e7c4; background: #a8442e; box-shadow: 0 2px 0 #6e3024, 1px 4px 8px #352a1c4d; }
 .board-map-play .board-pin.selected > span { border-color: #f5ebcc; background: #526746; box-shadow: 0 2px 0 #37472f, 0 0 0 4px #d9c99f, 0 0 0 6px #526746; }
 .board-map-play .board-pin small { border-color: #a48a5b; background: #f5e9ca; box-shadow: 1px 2px 0 #68523555; color: #303d50; }
-.pawn-token { width: 68px; height: 68px; }
+.pawn-token { width: 52px; height: 52px; }
 .board-map-key { border: 1px double #9e8558; background-color: #f3e8ca; box-shadow: 2px 3px 0 #76603f49; color: #303d50; font: 11px 'Yatra One', sans-serif; }
 .pawn-key { border-radius: 50% 50% 2px 2px; background: #303d50; }
 .board-map-footer { padding: 6px 7px 0; border-top: 1px dashed #a99265; }
