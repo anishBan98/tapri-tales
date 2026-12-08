@@ -556,3 +556,124 @@ h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
   .board-phase-track i { width: 18px; height: 18px; }
   .board-story-panel::before { font-size: 22px; }
 }
+
+/* The bazaar board is revealed like Lakshmi's old timber shutters. */
+.board-map-play { isolation: isolate; perspective: 1050px; }
+.board-map-play .shop-door-reveal {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1050px;
+  animation: door-reveal-clear 1.75s ease 1.15s forwards;
+}
+.shop-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.1%;
+  background-image: url('/assets/gulabganj-story-doors.png');
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  box-shadow: inset 0 0 22px #1d100b88;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.shop-door-left { left: 0; background-position: left center; transform-origin: left center; animation: shutter-left 1.15s cubic-bezier(.2,.74,.24,1) .18s forwards; }
+.shop-door-right { right: 0; background-position: right center; transform-origin: right center; animation: shutter-right 1.15s cubic-bezier(.2,.74,.24,1) .18s forwards; }
+.door-greeting {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  padding: 8px 16px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #bd914a;
+  background: #3c2418eF;
+  color: #f1d28c;
+  font: 15px 'Yatra One', sans-serif;
+  letter-spacing: .04em;
+  box-shadow: 0 2px 8px #1a0e0bcc;
+  animation: greeting-fade .45s ease .65s forwards;
+}
+.door-greeting i { padding: 0 5px; color: #d37e49; font-style: normal; }
+@keyframes shutter-left { to { transform: rotateY(-112deg); } }
+@keyframes shutter-right { to { transform: rotateY(112deg); } }
+@keyframes door-reveal-clear { to { visibility: hidden; } }
+@keyframes greeting-fade { to { opacity: 0; } }
+
+/* Shopfront controls: timber, hammered iron and hand-painted lettering. */
+.button-primary,
+.board-action-card .move-button {
+  min-height: 38px;
+  padding: 9px 15px;
+  border: 1px solid #4c2b1c;
+  clip-path: polygon(2% 0, 98% 2%, 100% 14%, 98.5% 87%, 96% 100%, 3% 98%, 0 84%, 1.5% 12%);
+  background-color: #754326;
+  background-image:
+    radial-gradient(circle at 10px 9px, #c2a879 0 1.5px, #35231b 1.8px 2.6px, transparent 3px),
+    radial-gradient(circle at calc(100% - 10px) 9px, #c2a879 0 1.5px, #35231b 1.8px 2.6px, transparent 3px),
+    radial-gradient(ellipse at 50% 0, #a36537aa, transparent 54%),
+    repeating-linear-gradient(2deg, #ffffff09 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #82502e, #60371f);
+  box-shadow: inset 0 1px 0 #d39b62, inset 0 -3px 0 #3c2419, 0 4px 0 #382318, 0 6px 10px #33211430;
+  color: #f6e5bf;
+  font-family: 'Yatra One', 'Mukta', sans-serif;
+  letter-spacing: .035em;
+  text-shadow: 0 1px #321e15;
+  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+}
+.button-primary:hover:not(:disabled), .board-action-card .move-button:hover:not(:disabled) { background-color: #85502e; filter: brightness(1.08); transform: translateY(-2px); }
+.button-primary:active:not(:disabled), .board-action-card .move-button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 2px 4px #2b1910aa, 0 1px 0 #382318; }
+.button-primary:disabled, .board-action-card .move-button:disabled { filter: saturate(.45); }
+.main-nav { padding: 3px 0 7px; border: 0; border-bottom: 2px solid #81623c; background: transparent; box-shadow: none; }
+.main-nav button { margin: 0 0 2px; padding: 9px 8px; clip-path: polygon(0 3%, 97% 0, 100% 14%, 98% 100%, 2% 97%); }
+.main-nav button.active { background-color: #704326; background-image: radial-gradient(circle at 8px 8px, #b89a6c 0 1.3px, #35251a 1.6px 2.3px, transparent 2.6px), linear-gradient(#875631, #60391f); color: #f3e1b8; box-shadow: inset 0 1px #c29561, inset 0 -2px #382217, 0 3px #382217; }
+.main-nav button.active svg { color: #edcf87; }
+.board-story-panel, .board-action-card, .board-resources {
+  border: 0;
+  clip-path: polygon(1% 0, 99% 1%, 100% 3%, 99% 98%, 96% 100%, 1% 99%, 0 96%, 1% 4%);
+}
+.board-story-panel {
+  padding: 20px 16px 15px;
+  background-color: #eee0bd;
+  background-image: radial-gradient(circle at 9px 9px, #a8442e18 1px, transparent 1.3px), linear-gradient(108deg, #fff8e18c, transparent 45%);
+  background-size: 17px 17px, auto;
+  box-shadow: inset 0 0 0 1px #9b7947, inset 0 0 0 4px #e2cea2, 3px 5px 0 #ab9060;
+}
+.board-story-panel::before { content: '❧'; top: 6px; right: 12px; color: #9a472e; }
+.board-story-panel > .eyebrow, .board-action-card > .eyebrow { font-family: 'Yatra One', sans-serif; letter-spacing: .06em; }
+.board-story-panel h2 { font-size: 21px; line-height: 1.2; }
+.board-story-panel > p.board-story-prose { color: #584835; font: 13px/1.5 'Kalam', cursive; }
+.board-cast > div > span { border: 0; border-bottom: 1px dashed #a5895e; background: transparent; }
+.story-location, .board-result { border: 0; background: transparent; box-shadow: inset 0 -1px #c6ae7c; }
+.board-day-track { border-top: 1px dashed #a78b5d; }
+.board-action-card {
+  padding: 15px 13px;
+  background-color: #eadbb8;
+  background-image: repeating-linear-gradient(178deg, #a8442e08 0 1px, transparent 1px 5px), linear-gradient(110deg, #fff5d080, transparent 60%);
+  box-shadow: inset 0 0 0 1px #a88d5b, inset 0 0 0 4px #dfc999, 3px 5px 0 #ab9060;
+}
+.board-action-card::before { content: ''; top: 9px; right: 10px; width: 6px; height: 6px; border: 2px solid #b49562; border-radius: 50%; background: #3f3429; box-shadow: 0 0 0 1px #695537; }
+.board-action-card .move-card-icon { border: 0; background: transparent; box-shadow: none; font-size: 23px; }
+.board-action-card h2 { font-size: 20px; }
+.board-action-card .move-button { width: 100%; justify-content: center; }
+.board-choice { border: 0; clip-path: polygon(1% 1%, 98% 0, 100% 10%, 99% 96%, 3% 100%, 0 88%); background-color: #f0e1bd; background-image: radial-gradient(circle at 8px 8px, #b99d6b 0 1px, transparent 1.5px), linear-gradient(100deg, #fff8e68c, transparent); box-shadow: inset 0 0 0 1px #a88d5b, inset 0 -2px #d2bc8c, 0 2px 0 #a88d5b; }
+.board-choice:hover:not(:disabled) { background-color: #f8ebc9; transform: translateY(-1px) rotate(-.2deg); }
+.board-choice:disabled { opacity: .7; }
+.board-choice strong { font-family: 'Yatra One', sans-serif; }
+.board-choice small { font: 11px/1.35 'Kalam', cursive; }
+.board-choice em { font: 9px 'Mukta', sans-serif; }
+.board-map-key { border: 0; clip-path: polygon(2% 0, 98% 2%, 100% 92%, 96% 100%, 0 97%); background: #ead7aeee; box-shadow: inset 0 0 0 1px #9c7e4e, 0 2px 0 #77613f; font-size: 10px; }
+.board-map-footer { border-color: #9e8457; color: #55412d; font: 11px 'Yatra One', sans-serif; }
+.board-map-footer > span { padding: 0 3px; }
+.board-turn { border: 0; clip-path: polygon(3% 0, 97% 2%, 100% 13%, 97% 100%, 1% 97%, 0 8%); background: linear-gradient(#ead6a9, #d6bc86); box-shadow: inset 0 0 0 1px #8c6a3e, inset 0 0 0 3px #e9d7ad, 0 3px 0 #8c6a3e; }
+.board-map-play .board-pin > span { width: 23px; height: 23px; box-shadow: 0 2px #3e291d, 0 0 0 2px #ead8ad; }
+.board-map-play .board-pin small { border: 0; clip-path: polygon(3% 0, 97% 2%, 100% 94%, 1% 100%); font: 10px 'Yatra One', sans-serif; }
+.board-map-play .pawn-token { width: 48px; height: 48px; filter: drop-shadow(0 3px 2px #31231580); }
+@media (prefers-reduced-motion: reduce) {
+  .board-map-play .shop-door-reveal { animation: none; visibility: hidden; }
+  .shop-door { animation: none; }
+  .button-primary, .board-action-card .move-button { transition: none; }
+}
