@@ -2,7 +2,6 @@ import Phaser from 'phaser';
 
 const ASSETS = {
   environment: 'lakshmi-tapri-environment',
-  cast: 'gulabganj-characters',
   rain: 'tapri-rain-streak',
 };
 
@@ -17,8 +16,7 @@ export class TapriScene extends Phaser.Scene {
   constructor() { super('TapriScene'); }
 
   preload() {
-    this.load.image(ASSETS.environment, '/assets/gulabganj-stall.svg');
-    this.load.image(ASSETS.cast, '/assets/gulabganj-characters.svg');
+    this.load.image(ASSETS.environment, '/assets/lakshmi-stall-v2.jpg');
   }
 
   create() {
@@ -28,7 +26,6 @@ export class TapriScene extends Phaser.Scene {
     if (this.textures.exists(ASSETS.environment)) {
       const environment = this.add.image(width / 2, height / 2, ASSETS.environment);
       environment.setScale(Math.max(width / environment.width, height / environment.height)).setDepth(0);
-      this.createForegroundCharacters(width, height, this.reducedMotion);
       if (!this.reducedMotion) this.createKettleSteam(width, height);
       this.createDustLight(width, height, this.reducedMotion);
     } else {
@@ -63,15 +60,9 @@ export class TapriScene extends Phaser.Scene {
     });
   }
 
-  private createForegroundCharacters(width: number, height: number, reducedMotion: boolean) {
-    if (!this.textures.exists(ASSETS.cast)) return;
-    const cast = this.add.image(width / 2, height / 2, ASSETS.cast).setDisplaySize(width, height).setDepth(2);
-    if (!reducedMotion) this.tweens.add({ targets: cast, y: cast.y - 1.3, duration: 2800, ease: 'Sine.InOut', yoyo: true, repeat: -1 });
-  }
-
   private createKettleSteam(width: number, height: number) {
-    const originX = width * 0.455;
-    const originY = height * 0.45;
+    const originX = width * 0.62;
+    const originY = height * 0.68;
     for (let i = 0; i < 4; i += 1) {
       const wisp = this.add.ellipse(originX + i * 4, originY + (i % 2) * 4, 3, 12, 0xfff3dc, 0.38).setDepth(3);
       this.tweens.add({
@@ -90,7 +81,7 @@ export class TapriScene extends Phaser.Scene {
   }
 
   private createDustLight(width: number, height: number, reducedMotion: boolean) {
-    const motes = [[0.19, 0.36], [0.28, 0.52], [0.67, 0.27], [0.73, 0.42], [0.36, 0.26], [0.9, 0.5]];
+    const motes = [[0.19, 0.36], [0.68, 0.3], [0.82, 0.48]];
     motes.forEach(([x, y], index) => {
       const mote = this.add.circle(width * x, height * y, index % 2 ? 1.5 : 2.2, 0xffefc8, 0.34).setDepth(4);
       if (!reducedMotion) this.tweens.add({ targets: mote, x: mote.x + (index % 2 ? -7 : 8), y: mote.y - 13, alpha: 0.06, duration: 2600 + index * 280, delay: index * 210, ease: 'Sine.InOut', yoyo: true, repeat: -1 });
@@ -110,14 +101,16 @@ export class TapriScene extends Phaser.Scene {
 
   private createCaption(width: number, height: number) {
     const panel = this.add.graphics().setDepth(7);
-    panel.fillStyle(0x30271f, 0.58);
-    panel.fillRoundedRect(width * 0.35, height * 0.855, width * 0.3, height * 0.09, 10);
-    this.add.text(width / 2, height * 0.9, 'GULABGANJ  ·  2001', {
-      fontFamily: 'Georgia, serif',
+    panel.fillStyle(0xf3e5c5, 0.92);
+    panel.fillRect(width * 0.35, height * 0.855, width * 0.3, height * 0.09);
+    panel.lineStyle(1, 0x5b4934, 0.9);
+    panel.strokeRect(width * 0.35, height * 0.855, width * 0.3, height * 0.09);
+    this.add.text(width / 2, height * 0.9, 'लक्ष्मी टी स्टॉल  ·  २००१', {
+      fontFamily: 'Yatra One, sans-serif',
       fontSize: `${Math.max(10, width * 0.014)}px`,
-      color: '#fff2dc',
-      letterSpacing: 3,
-      shadow: { offsetX: 0, offsetY: 1, color: '#30271f', blur: 4, fill: true },
+      color: '#34404b',
+      letterSpacing: 0,
+      shadow: { offsetX: 0, offsetY: 1, color: '#f3e5c5', blur: 1, fill: true },
     }).setOrigin(0.5).setDepth(8);
   }
 

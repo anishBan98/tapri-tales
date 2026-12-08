@@ -1,0 +1,296 @@
+/* Tapri Tales: a small-town Indian picture book, kept in pencil and print. */
+:root {
+  --ink: #282a2e;
+  --muted: #776e5f;
+  --paper: #f5ecd5;
+  --paper-deep: #e9ddbd;
+  --line: #c9b991;
+  --rust: #a84e32;
+  --rust-dark: #823a27;
+  --green: #566844;
+  --gold: #c48c32;
+  font-family: 'Mukta', sans-serif;
+  color: var(--ink);
+}
+
+body {
+  background-color: #efe4c9;
+  background-image: radial-gradient(#9d846022 .55px, transparent .65px);
+  background-size: 5px 5px;
+}
+
+button, input, select { font-family: 'Mukta', sans-serif; }
+h1, h2, h3, .brand-mark, .campaign-card h3, .selection-bar strong,
+.campaign-chip strong, .move-card h3, .ending-panel h2, .ending-ambition strong,
+.diary-card h2, .ambition-card h3, .mini-game-top h3, .mini-result h3,
+.pour-copy strong, .board-heading h2, .panel-heading h2, .stage-topline h1 {
+  font-family: 'Yatra One', 'Mukta', sans-serif;
+  letter-spacing: .005em;
+}
+
+.eyebrow, .era-tag, .campaign-theme, .campaign-select {
+  font-family: 'Mukta', sans-serif;
+  letter-spacing: .13em;
+}
+
+.story-home { background: var(--paper); }
+.start-top { border-color: #c7b999; }
+.brand-mark { color: #283342; letter-spacing: .045em; }
+.brand-icon { background: #d9c79f; border: 1px solid #bca778; color: #823a27; }
+.brand-name { display: flex; flex-direction: column; gap: 1px; }
+.brand-script {
+  display: block;
+  margin: 0;
+  color: #8b563a;
+  font: 13px/1 'Yatra One', sans-serif;
+  letter-spacing: .03em;
+}
+.home-nav a { color: #5b5b4e; font-size: 12px; }
+.era-tag, .eyebrow { color: #796443; }
+
+.hero-copy h1 { font-size: clamp(58px, 6vw, 88px); line-height: .99; letter-spacing: 0; }
+.hero-copy h1 em { color: #97412d; font-style: normal; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.hero-copy>p { color: #625b4e; }
+.button { border-radius: 2px; transition: transform .16s, box-shadow .16s, background .16s; }
+.button:hover:not(:disabled) { transform: translateY(-2px); }
+.button-primary { background: #a64b31; box-shadow: 0 3px 0 #773522, 0 6px 13px #51321c22; }
+.button-primary:hover { background: #843d2b; }
+.button-quiet { border-bottom: 1px solid #a99069; color: #615641; }
+
+.home-scene {
+  isolation: isolate;
+  border: 1px solid #a68c62;
+  border-radius: 1px;
+  background: #eee1c5 !important;
+  background-image: none !important;
+  box-shadow: 4px 5px 0 #c6b28d, 8px 10px 22px #5944251c;
+}
+.home-scene::after {
+  background: linear-gradient(0deg, #342d25a8, transparent 18%), linear-gradient(90deg, #fff9e51c, transparent 38%);
+}
+.home-scene .hero-sun { display: none; }
+.home-cast {
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  animation: none;
+}
+.painted-shop-sign {
+  position: absolute;
+  z-index: 4;
+  top: 23%;
+  right: 10%;
+  padding: 3px 10px 5px;
+  color: #283342;
+  background: #e7c980;
+  border: 1px solid #584535;
+  box-shadow: 2px 3px 0 #493626;
+  transform: rotate(-2deg);
+  font: 17px/1.2 'Yatra One', sans-serif;
+}
+.home-scene .steam { left: 61%; bottom: 30%; height: 28px; border-right-color: #fff4d8; }
+.home-scene .steam-two { left: 64%; bottom: 32%; height: 21px; }
+.home-scene .hero-caption { left: 15px; bottom: 13px; color: #fff2d5; font: 14px 'Kalam', cursive; text-shadow: 0 1px 3px #30251c; }
+.scene-sound { color: #fff0ce; font: 12px 'Kalam', cursive; letter-spacing: .04em; text-transform: none; }
+.scroll-cue { color: #846644; font-family: 'Yatra One', sans-serif; letter-spacing: .1em; }
+
+.story-intro { border-color: #c9b991; }
+.story-copy-home h2, .how-section h2 { color: #293345; }
+.story-copy-home p, .how-section>div:first-child>p { color: #615b50; }
+.story-vignettes article, .day-step {
+  border: 1px solid #cdbd98;
+  border-radius: 2px;
+  background: #f8f0dc;
+  box-shadow: 2px 3px 0 #e0d2ae;
+}
+.story-vignettes h3, .day-step strong { color: #353b3b; }
+.vignette-icon { color: #a64b31; }
+.how-section { background: #e7dbbc; }
+.day-step-icon { border-radius: 2px; background: #d7c79f; color: #a64b31; }
+
+.story-home .campaign-section { border-top: 1px solid #c9b991; }
+.campaign-section .section-heading h2 { color: #293345; }
+.campaign-card {
+  position: relative;
+  min-height: 154px;
+  border: 1px solid #bfae87;
+  border-radius: 2px;
+  background: #f8f0dc;
+  box-shadow: 2px 3px 0 #dfd0aa;
+}
+.campaign-card.selected { border: 2px solid #9d482f; box-shadow: 2px 3px 0 #9d482f; }
+.campaign-art {
+  position: relative;
+  width: 35%;
+  min-width: 90px;
+  overflow: hidden;
+  align-self: stretch;
+  background-color: #e7dbc0;
+  background-size: cover;
+  background-position: center;
+}
+.campaign-art span { display: none; }
+.campaign-art small {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 2px 5px;
+  color: #36404a;
+  background: #f4ead3e8;
+  border: 1px solid #c5b38d;
+  font: 10px 'Yatra One', sans-serif;
+  letter-spacing: .04em;
+}
+.art-1 { background-image: url('/assets/story-bazaar-v2.jpg'); }
+.art-2 { background-image: url('/assets/story-cricket-v2.jpg'); }
+.art-3 { background-image: url('/assets/story-wedding-v2.jpg'); }
+.art-4 { background-image: url('/assets/story-rival-v2.jpg'); }
+.art-5 { background-image: url('/assets/story-dream-v2.jpg'); }
+.art-6 { background-image: url('/assets/story-monsoon-v2.jpg'); }
+.campaign-card-copy { padding: 14px 13px 12px; }
+.campaign-theme { color: #785f3c; font-size: 9px; }
+.campaign-card h3 { color: #293345; font-size: 18px; line-height: 1.1; }
+.campaign-card p { color: #5e594f; font-size: 11px; }
+.campaign-select { color: #943f2b; }
+.selection-bar {
+  border: 1px solid #bfad85;
+  border-left: 4px solid #a64b31;
+  border-radius: 1px;
+  background: #e9ddbf;
+  box-shadow: 2px 3px 0 #d4c49e;
+}
+.selection-bar strong { color: #293345; font-size: 20px; }
+.selection-ambition { color: #625a4d; }
+.start-footer { border-color: #c9b991; color: #746447; }
+
+.game-shell { color: #282a2e; }
+.game-header { border-color: #c7b999; }
+.brand-mark.compact { color: #283342; }
+.icon-button {
+  border: 1px solid #bfae87;
+  border-radius: 2px;
+  background: #f6eed9;
+  box-shadow: 1px 2px 0 #dfd0aa;
+  color: #674b35;
+}
+.campaign-chip, .resource-card, .ambition-card, .ending-ambition {
+  border: 1px solid #c8b78e;
+  border-radius: 2px;
+  background: #e9ddbf;
+  box-shadow: 2px 3px 0 #d8c8a1;
+}
+.main-nav button { border-radius: 1px; font-size: 11px; }
+.main-nav button.active { background: #e2d2aa; color: #8a3f2d; box-shadow: inset 3px 0 #a64b31; }
+.stage-topline h1 { color: #293345; }
+.game-canvas {
+  border: 2px solid #b69d72;
+  border-radius: 2px;
+  box-shadow: 3px 4px 0 #d3c29c, 0 10px 24px #59442518;
+}
+.phase-step>span { border-radius: 1px; }
+.phase-step.now>span { background: #a64b31; border-color: #843c2a; }
+.phase-step.reached>span { background: #64734d; border-color: #64734d; }
+.phase-panel, .diary-card, .people-card, .right-note {
+  border: 1px solid #c9b991;
+  border-radius: 2px;
+  background-color: #f8f0dc;
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, #8f795013 32px, transparent 33px);
+  box-shadow: 2px 3px 0 #e0d2ae;
+}
+.panel-heading h2, .diary-card h2 { color: #293345; }
+.resource-row, .right-note p { color: #57544b; }
+.resource-row strong { color: #272c32; }
+.right-note p, .diary-entry p, .journal-line { font-family: 'Kalam', cursive; }
+.right-note p { font-size: 16px; }
+.diary-entry p { font-size: 15px; }
+.toast { border: 1px solid #6e5d43; border-radius: 2px; background: #303744; }
+
+.board-view {
+  background: #eee3c9;
+  border: 1px solid #bfae87;
+  border-radius: 2px;
+  box-shadow: 3px 4px 0 #d3c29c;
+}
+.board-heading h2 { color: #293345; }
+.board-heading p { color: #615b50; }
+.board-turn {
+  border: 1px solid #aa9368;
+  border-radius: 1px;
+  background: #f7efd9;
+  color: #7f412e;
+  font: 13px 'Kalam', cursive;
+  letter-spacing: .01em;
+}
+.board-map {
+  background: #f0e4c8 url('/assets/gulabganj-board-map-v2.jpg') center / cover no-repeat;
+  border: 1px solid #b7a274;
+  box-shadow: inset 0 0 0 5px #f7efd080, 2px 3px 0 #d5c49d;
+}
+.board-map:before { inset: 9px; border: 1px solid #68573930; border-radius: 0; }
+.board-map .map-river, .board-routes { display: none; }
+.map-label { display: none; }
+.board-pin { min-width: 68px; }
+.board-pin>span {
+  height: 34px;
+  width: 34px;
+  border: 2px solid #f5ecd5;
+  border-radius: 50% 50% 50% 3px;
+  background: #a64b31;
+  color: #fff1d5;
+  box-shadow: 1px 2px 0 #6c3628, 0 3px 8px #38291d40;
+  font-family: 'Yatra One', sans-serif;
+  transform: rotate(-45deg);
+}
+.board-pin>span::first-letter { transform: rotate(45deg); }
+.board-pin small {
+  padding: 2px 5px;
+  border: 1px solid #bba87e;
+  border-radius: 1px;
+  background: #f6edd8ed;
+  color: #303844;
+  font: 11px 'Yatra One', sans-serif;
+  box-shadow: 1px 2px 0 #80694345;
+}
+.board-pin i { border-radius: 1px; color: #303844; font: 9px 'Kalam', cursive; }
+.board-pin.selected>span { background: #526742; box-shadow: 1px 2px 0 #37492f, 0 0 0 3px #f1e4c8; }
+.board-pin.visited>span { background: #738153; box-shadow: 1px 2px 0 #4d593a; }
+.board-pin.locked>span { background: #898477; box-shadow: 1px 2px 0 #625e55; }
+.move-card {
+  border: 1px solid #bfae87;
+  border-left: 3px solid #a64b31;
+  border-radius: 1px;
+  background: #f8f0dc;
+  box-shadow: 2px 3px 0 #d8c8a1;
+}
+.move-card h3 { color: #293345; }
+.move-card-icon { border-radius: 1px; background: #e3d4af; color: #91452f; }
+.move-note, .move-card>p, .move-contact { color: #5f584b !important; }
+.move-contact { border: 1px solid #d0c09a; border-radius: 1px; background: #eee1c1; }
+.move-contact strong { color: #293345; }
+.move-button { border-radius: 1px; }
+.board-legend { font-family: 'Kalam', cursive; font-size: 12px; color: #554e43; }
+.board-legend i { border-radius: 1px; transform: rotate(45deg); }
+.board-view .map-footnote { color: #6f644f; font: 12px 'Kalam', cursive; }
+
+.diary-card h2, .ambition-card h3 { color: #293345; }
+.diary-entry { border-color: #d6c8a5; }
+.diary-bullet { background: #a64b31; }
+.person-row { border-color: #d6c8a5; }
+.campaign-theme, .campaign-select, .selection-ambition,
+.resource-row, .resource-row strong, .move-note, .move-card>p { font-family: 'Mukta', sans-serif; }
+
+@media (max-width: 760px) {
+  .home-scene { height: 280px; }
+  .painted-shop-sign { top: 18%; right: 7%; font-size: 14px; }
+  .hero-copy h1 { font-size: 56px; }
+  .campaign-art { width: 34%; min-width: 82px; }
+  .board-map { background-position: center; }
+  .board-pin { min-width: 57px; }
+  .board-pin>span { height: 30px; width: 30px; }
+  .board-pin small { font-size: 9px; }
+  .brand-script { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-scene .steam { animation: none; }
+}
