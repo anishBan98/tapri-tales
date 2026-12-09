@@ -114,7 +114,7 @@ function titleView() {
   <section class="st st-choice">
     <div class="st-pin">
       <p class="st-kick">Faisla</p>
-      <div class="ch-card"><div class="ch-who">${face('verma', { size: 70 })}<b>Verma Ji offers cash for your corner.</b></div>
+      <div class="ch-card"><div class="ch-art">${khabarArt('plaza')}</div><div class="ch-who">${face('verma', { size: 70 })}<b>Verma Ji offers cash for your corner.</b></div>
         <div class="ch-opts"><span class="up">▲ New kettle, new bench</span><span class="dn">▼ Gupta Ji stops trusting you</span></div>
         <div class="ch-bars">${[['Paisa', 86, 'var(--leaf)'], ['Naam', 44, 'var(--teal)'], ['Dosti', 22, 'var(--rani)']].map(([l, v, c]) => `<div class="hb"><span class="hl">${l}</span><span class="bar"><i style="--w:${v}%;background:${c}"></i></span></div>`).join('')}</div></div>
       <p class="st-line l5"><span>No right answers.</span><span>People remember.</span></p>

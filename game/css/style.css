@@ -911,3 +911,22 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
 }
 @media (orientation: landscape) and (max-height: 520px) { .dc-pic { display: none; } }
 @media (max-width: 899px) and (min-height: 521px) { .dy-track { top: 33%; } .dy-cap { top: calc(33% + 13vw + 1.8rem); } .dc-pic { width: min(84vw, 440px); } }
+@media (max-width: 899px) and (min-height: 521px) {
+  .dy-track { top: 22%; }
+  .dy-cap { top: calc(22% + 13vw + 1.4rem); }
+  .dc-pic { width: 88vw; max-width: 460px; aspect-ratio: 4 / 3; max-height: 40vh; margin-bottom: .9rem; }
+}
+.ch-art { margin: -1.1rem -1.1rem 0; border-bottom: 3px solid var(--ink); border-radius: 18px 18px 0 0; overflow: hidden; }
+.ch-art .scene { aspect-ratio: 16 / 8; }
+.ch-card { top: 47%; }
+@media (max-width: 899px) and (min-height: 521px) {
+  .ky-art { top: 9%; width: 94vw; }
+  .ky-art .scene { aspect-ratio: 4 / 3; }
+  .ky-a { top: calc(9% + 94vw * .75 + 1.4rem); }
+  .ky-b { top: calc(9% + 94vw * .75 + 9.8rem); }
+  .tw-map { width: 92vw; top: 50%; }
+  .ch-card { width: 92vw; }
+  .ch-art .scene { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 900px) { .ch-art { margin: -1.6rem -1.6rem 0; } }
+@media (max-width: 899px) and (min-height: 521px) { .ch-card { top: 43%; } }
