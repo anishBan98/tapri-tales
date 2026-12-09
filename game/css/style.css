@@ -1025,3 +1025,4 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
   .topbar .guide-btn { width: 30px; height: 30px; font-size: 1.1rem; }
 }
 @media (max-width: 340px) { .topbar .wx-pill { display: none; } .topbar .daychip .dphase { display: none; } }
+@media (max-aspect-ratio: 5/4) { .scene-overlay .bg .scene.img-scene { top: 0; transform: translateX(-53%); } }
