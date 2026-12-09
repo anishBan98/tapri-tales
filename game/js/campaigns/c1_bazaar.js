@@ -1,6 +1,6 @@
 // Campaign 1: The Bazaar Is Changing. Community, negotiation and change.
 export default {
-  id: 'bazaar', n: 1, title: 'The Bazaar Is Changing', hi: 'बाज़ार बदल रहा है', cover: 'bazaar',
+  id: 'bazaar', n: 1, title: 'The Bazaar Is Changing', hi: "Bazaar badal raha hai", cover: 'bazaar',
   tagline: 'A notice on the wall. Five days to the public meeting.',
   blurb: 'The municipality wants to redevelop Purana Bazaar. Preserve it, negotiate a fair deal, or ride the change.',
   theme: 'Community, negotiation and change',

@@ -42,9 +42,9 @@ const chipsHTML = (chips) => `<div class="chips">${(chips || []).map((c, i) => `
 // ---------- render root ----------
 function render() {
   U.wasWide = isWide();
-  app.classList.toggle('wide', U.screen === 'game' && isWide());
+  app.classList.toggle('wide', U.screen === 'game' && isWide()); app.classList.toggle('full', U.screen === 'title');
   const s = U.screen;
-  if (s === 'title') app.innerHTML = titleView();
+  if (s === 'title') { app.innerHTML = titleView(); requestAnimationFrame(afterHome); }
   else if (s === 'campaigns') app.innerHTML = campaignsView();
   else if (s === 'yaadein') app.innerHTML = yaadeinView();
   else if (s === 'help') app.innerHTML = helpView();
@@ -53,19 +53,109 @@ function render() {
   window.scrollTo?.(0, 0);
 }
 
-// ---------- title ----------
+// ---------- title: pinned, cinematic scroll story (same engine idea as Saunchiraiya) ----------
+// Each .st is tall; its .st-pin sticks to the screen while --p (0→1) drives the scene.
 function titleView() {
-  const cast = ['raghu', 'sushila', 'bunty', 'gudiya', 'mishra', 'kamla', 'salim'];
-  const cont = G && G.phase !== 'ending' ? `<button class="btn primary xl" data-go="continue">Continue · Din ${G.day}</button>` : '';
-  return `<div class="title-screen"><div class="sky"></div><div class="sun"></div>
-    <div class="wordmark"><h1 class="game-name"><span class="g1">Tapri</span><span class="g2">Tales</span></h1><div class="hi">टपरी टेल्स · गुलाबगंज, 2001</div>
-      <div class="board-sign mini"><i class="hanger l"></i><i class="hanger r"></i><div class="sn">Lakshmi Tea Stall</div><div class="deva">लक्ष्मी टी स्टॉल · सन 1979</div></div><div class="tagline">चाय · नाश्ता · गपशप</div></div>
-    <div class="title-stage"><div class="title-board"><img src="img/board.webp" alt="" draggable="false"></div>
-      <div class="title-cast">${cast.map((c) => face(c, { size: 54 })).join('')}</div></div>
-    <div class="title-menu">${cont}<button class="btn ${cont ? '' : 'primary xl'}" data-go="campaigns">${cont ? 'New campaign' : 'Start playing'}</button>
-      <div class="pair"><button class="btn gold" data-go="yaadein">${icon('star', 22)} Yaadein</button><button class="btn teal" data-go="help">${icon('diary', 22)} How to play</button></div>
-      <div class="row" style="justify-content:center"><button class="icon-btn" data-go="settings" aria-label="Settings">${icon('gear', 24)}</button><button class="icon-btn" data-go="mute" aria-label="Sound">${icon(isMuted() ? 'mute' : 'sound', 24)}</button></div></div>
-    <div class="title-foot">One tapri. Five days. A hundred stories.</div></div>`;
+  const cont = G && G.phase !== 'ending' ? `<button class="btn primary xl block" data-go="continue">Continue · Din ${G.day}</button>` : '';
+  const STOPS = 6;
+  const day = [['news', 'Subah', 'Read the khabar. Stock the shelf.', 'img/khabar/press.webp'], ['kettle', 'Rush hour', 'Pour in the green. Serve before they walk.', 'img/khabar/crowd.webp'], ['map', 'Gulabganj', 'Three moves. Who will you meet?', 'img/scenes/bazaar.webp'], ['ledger', 'Hisaab', 'Count the galla. People remember.', 'img/khabar/meeting.webp']];
+  const pins = [['college', 24, 22], ['maidan', 50, 16], ['station', 78, 22], ['basti', 20, 60], ['bazaar', 80, 60], ['nukkad', 50, 84]];
+  const cast = ['raghu', 'sushila', 'bunty', 'gudiya', 'mishra', 'kamla', 'chhotu'];
+  return `<div class="story" data-story>
+  <div class="st-rope" aria-hidden="true"><i class="st-fill"></i><img class="st-rider" src="img/tiles/pawn_cutting.webp" alt="">${Array.from({ length: STOPS + 1 }, (_, i) => `<b style="--k:${i}"></b>`).join('')}</div>
+
+  <section class="st st-hero">
+    <div class="st-pin">
+      <div class="h-glow"></div>
+      <div class="h-board"><img src="img/board.webp" alt="The town of Gulabganj"></div>
+      <header class="h-head"><h1 class="game-name"><span class="g1">Tapri</span><span class="g2">Tales</span></h1><p class="h-tag">Gulabganj, 2001 · one tea stall · your call</p></header>
+      <div class="h-cast">${cast.map((c, i) => `<span style="--k:${i}">${face(c, { size: 64 })}</span>`).join('')}</div>
+      <nav class="h-menu">${cont}<button class="btn ${cont ? '' : 'primary xl'} block" data-go="campaigns">${cont ? 'New story' : 'Start playing'}</button>
+        <div class="pair"><button class="btn teal" data-go="help">${icon('diary', 22)} How to play</button><button class="btn gold" data-go="yaadein">${icon('star', 22)} Yaadein</button></div></nav>
+      <span class="h-cue">Scroll for the story <i>↓</i></span>
+    </div>
+  </section>
+
+  <section class="st st-dawn">
+    <div class="st-pin">
+      <div class="dw-art">${tapriScene({ upgrades: [], weather: 'dhoop', sign: META.sign, time: 'day' })}</div>
+      <img class="dw-cup" src="img/tiles/pawn_kulhad.webp" alt="">
+      <p class="st-line l1"><span>Gulabganj, 2001.</span><span>Chai at every corner.</span></p>
+      <p class="st-line l2"><span>Raghu Kaka’s stall</span><span>has poured since 1979.</span></p>
+    </div>
+  </section>
+
+  <section class="st st-keys">
+    <div class="st-pin">
+      <p class="st-kick">Chabi aur notice</p>
+      <div class="ky-art">${khabarArt('notice')}</div>
+      <div class="ky-say ky-a">${face('raghu', { size: 96 })}<div class="ky-bub"><b>Raghu Kaka</b>The keys are yours now, beta.</div></div>
+      <div class="ky-say ky-b">${face('aman', { size: 96 })}<div class="ky-bub"><b>Aman</b>And this notice on the wall, Kaka?</div></div>
+      <p class="st-line l3"><span>Five days.</span><span>One stall to save.</span></p>
+    </div>
+  </section>
+
+  <section class="st st-day" data-steps="4">
+    <div class="st-pin">
+      <p class="st-kick">Ek din ki tapri</p>
+      <div class="dy-track"><i class="dy-road"></i><i class="dy-done"></i>${day.map(([ic], i) => `<span class="dy-m" style="--k:${i}">${icon(ic, 72)}</span>`).join('')}<img class="dy-pawn" src="img/tiles/pawn_cutting.webp" alt=""></div>
+      <div class="dy-cap">${day.map(([, h, t, pic], i) => `<div class="dc" data-i="${i}"><img class="dc-pic" src="${pic}" alt=""><small>${i + 1} / 4</small><b>${h}</b><span>${t}</span></div>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="st st-town">
+    <div class="st-pin">
+      <p class="st-kick">Gulabganj ke kone</p>
+      <div class="tw-map"><img src="img/board.webp" alt="">${pins.map(([k, x, y], i) => `<span class="tw-pin" style="left:${x}%;top:${y}%;--k:${i}">${esc(LOCATIONS[k].name)}</span>`).join('')}</div>
+      <p class="st-line l4"><span>Six corners. Three moves a day.</span></p>
+    </div>
+  </section>
+
+  <section class="st st-choice">
+    <div class="st-pin">
+      <p class="st-kick">Faisla</p>
+      <div class="ch-card"><div class="ch-who">${face('verma', { size: 70 })}<b>Verma Ji offers cash for your corner.</b></div>
+        <div class="ch-opts"><span class="up">▲ New kettle, new bench</span><span class="dn">▼ Gupta Ji stops trusting you</span></div>
+        <div class="ch-bars">${[['Paisa', 86, 'var(--leaf)'], ['Naam', 44, 'var(--teal)'], ['Dosti', 22, 'var(--rani)']].map(([l, v, c]) => `<div class="hb"><span class="hl">${l}</span><span class="bar"><i style="--w:${v}%;background:${c}"></i></span></div>`).join('')}</div></div>
+      <p class="st-line l5"><span>No right answers.</span><span>People remember.</span></p>
+    </div>
+  </section>
+
+  <section class="st-end">
+    <h2>Shutter up, Aman.</h2>
+    <p>Six stories · five days each · phone or laptop</p>
+    <div class="e-strip">${E.CAMPAIGNS.map((c) => `<button class="e-story" data-go="campaigns">${khabarArt(c.days[0].khabar.art)}<b>${esc(c.title)}</b></button>`).join('')}</div>
+    <div class="e-menu">${cont}<button class="btn ${cont ? '' : 'primary xl'} block" data-go="campaigns">${cont ? 'New story' : 'Start playing'}</button>
+      <div class="pair"><button class="btn teal" data-go="help">${icon('diary', 22)} How to play</button><button class="btn gold" data-go="yaadein">${icon('star', 22)} Yaadein</button></div>
+      <div class="row" style="justify-content:center"><button class="icon-btn bare" data-go="settings" aria-label="Settings">${icon('gear', 30)}</button><button class="icon-btn bare" data-go="mute" aria-label="Sound">${icon(isMuted() ? 'mute' : 'sound', 30)}</button></div></div>
+  </section>
+  <button class="st-float btn primary" data-go="${cont ? 'continue' : 'campaigns'}">${cont ? `Continue · Din ${G.day}` : 'Start playing'}</button>
+</div>`;
+}
+const STORY = { raf: 0, secs: [], rope: null, flt: null };
+function storyFrame() {
+  STORY.raf = 0;
+  if (!STORY.secs.length || !document.body.contains(STORY.secs[0])) { removeEventListener('scroll', storyScroll); removeEventListener('resize', storyScroll); return; }
+  const vh = innerHeight;
+  for (const el of STORY.secs) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -vh || r.top > vh * 1.5) continue;
+    const p = Math.max(0, Math.min(1, -r.top / Math.max(1, el.offsetHeight - vh)));
+    el.style.setProperty('--p', p.toFixed(4));
+    const n = +el.dataset.steps;
+    if (n) { const k = Math.min(n - 1, Math.floor(p * n * 0.999)); if (el.dataset.at !== String(k)) { el.dataset.at = k; const pw = el.querySelector('.dy-pawn'); if (pw) { pw.style.animation = 'none'; void pw.offsetWidth; pw.style.animation = ''; } } }
+  }
+  const doc = document.documentElement, all = Math.max(0, Math.min(1, scrollY / Math.max(1, doc.scrollHeight - vh)));
+  STORY.rope.style.setProperty('--t', all.toFixed(4));
+  STORY.flt.classList.toggle('on', scrollY > vh * 0.9 && all < 0.9);
+}
+function storyScroll() { if (!STORY.raf) STORY.raf = requestAnimationFrame(storyFrame); }
+function afterHome() {
+  const s = app.querySelector('[data-story]'); if (!s) return;
+  STORY.secs = [...s.querySelectorAll('.st')]; STORY.rope = s.querySelector('.st-rope'); STORY.flt = s.querySelector('.st-float');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) s.classList.add('calm');
+  addEventListener('scroll', storyScroll, { passive: true }); addEventListener('resize', storyScroll);
+  storyFrame();
 }
 
 // ---------- campaign select ----------

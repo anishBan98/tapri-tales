@@ -1,6 +1,6 @@
 // Campaign 3: Shaadi Ka Season. Capacity, quality and risk.
 export default {
-  id: 'shaadi', n: 3, title: 'Shaadi Ka Season', hi: 'शादी का सीज़न', cover: 'wedding',
+  id: 'shaadi', n: 3, title: 'Shaadi Ka Season', hi: "Wedding season", cover: 'wedding',
   tagline: 'Three hundred guests. One tiny tapri.',
   blurb: 'Tiwari Ji’s daughter is getting married and he wants Lakshmi Tea Stall’s chai at the wedding. It could make the month, or break the stall.',
   theme: 'Capacity, quality and risk',

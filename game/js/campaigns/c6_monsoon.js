@@ -1,6 +1,6 @@
 // Campaign 6: Baarish Aur Bawaal. Resilience, resourcefulness and community.
 export default {
-  id: 'monsoon', n: 6, title: 'Baarish Aur Bawaal', hi: 'बारिश और बवाल', cover: 'monsoon',
+  id: 'monsoon', n: 6, title: 'Baarish Aur Bawaal', hi: "Rain and ruckus", cover: 'monsoon',
   tagline: 'The river is rising. The tapri has a tin roof and a kettle.',
   blurb: 'Heavy monsoon rain cuts deliveries and floods the low lanes. Protect your stock, keep the stove lit, and decide who gets the last of the milk.',
   theme: 'Resilience, resourcefulness and community',

@@ -68,12 +68,12 @@ export const WEATHER = {
 
 // Locations on the board. x,y are in board units (viewBox 400 x 520).
 export const LOCATIONS = {
-  nukkad:  { name: 'Nukkad Chowk', hi: 'नुक्कड़ चौक', x: 200, y: 440, role: 'Lakshmi Tea Stall, regulars and gossip', color: '#e8573f' },
-  bazaar:  { name: 'Purana Bazaar', hi: 'पुराना बाज़ार', x: 318, y: 338, role: 'Suppliers, vendors and haggling', color: '#f2a922' },
-  station: { name: 'Station Road', hi: 'स्टेशन रोड', x: 316, y: 172, role: 'Commuters, rushes and bulk orders', color: '#2f8f9d' },
-  maidan:  { name: 'Naya Maidan', hi: 'नया मैदान', x: 196, y: 82, role: 'Cricket, fairs and public meetings', color: '#5a9e3a' },
-  college: { name: 'College Gali', hi: 'कॉलेज गली', x: 82, y: 176, role: 'Students, trends and youth', color: '#7b4fa3' },
-  basti:   { name: 'Purani Basti', hi: 'पुरानी बस्ती', x: 84, y: 340, role: 'Families, kitchens and community', color: '#d6336c' },
+  nukkad:  { name: 'Nukkad Chowk', hi: '', x: 200, y: 440, role: 'Lakshmi Tea Stall, regulars and gossip', color: '#e8573f' },
+  bazaar:  { name: 'Purana Bazaar', hi: '', x: 318, y: 338, role: 'Suppliers, vendors and haggling', color: '#f2a922' },
+  station: { name: 'Station Road', hi: '', x: 316, y: 172, role: 'Commuters, rushes and bulk orders', color: '#2f8f9d' },
+  maidan:  { name: 'Naya Maidan', hi: '', x: 196, y: 82, role: 'Cricket, fairs and public meetings', color: '#5a9e3a' },
+  college: { name: 'College Gali', hi: '', x: 82, y: 176, role: 'Students, trends and youth', color: '#7b4fa3' },
+  basti:   { name: 'Purani Basti', hi: '', x: 84, y: 340, role: 'Families, kitchens and community', color: '#d6336c' },
 };
 export const LOOP = ['nukkad', 'bazaar', 'station', 'maidan', 'college', 'basti'];
 
@@ -175,7 +175,7 @@ export const AMBITIONS = {
 };
 
 export const ACTS = ['Nayi Shuruaat', 'Gali Gali Mein', 'Bawaal', 'Faisla', 'Anjaam'];
-export const ACT_HI = ['नई शुरुआत', 'गली गली में', 'बवाल', 'फ़ैसला', 'अंजाम'];
+export const ACT_HI = ['A new start', 'Street by street', 'Trouble brews', 'Decision day', 'How it ends'];
 
 export const LABELS = {
   thriving: { name: 'Thriving', text: 'The tapri and the people around it are better for your week.' },
