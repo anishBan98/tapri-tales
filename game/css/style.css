@@ -968,3 +968,16 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
 /* secondary buttons: two equal halves, lined up under the main button */
 .h-menu .pair, .e-menu .pair, .title-menu .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; width: 100%; }
 .h-menu .pair .btn, .e-menu .pair .btn, .title-menu .pair .btn { width: 100%; justify-content: center; white-space: nowrap; }
+/* captions: plain outlined lettering, no boxes */
+.st-line span, .st-line span + span { display: block; margin: 0 auto .1rem; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none;
+  color: #fff3c4; -webkit-text-stroke: .07em #2b1a12; paint-order: stroke fill; text-shadow: 0 .07em 0 #2b1a12, 0 0 22px rgba(0,0,0,.75); }
+.st-line span + span { color: #f2a922; }
+/* when a caption arrives, whatever sits under it steps aside */
+.st { --c: clamp(0, (var(--p) - .58) / .07, 1); }
+.ky-a { opacity: calc(var(--s) * (1 - var(--c))); }
+.ky-b { opacity: calc(var(--s) * (1 - var(--c))); }
+.st-keys .l3 { bottom: auto; top: 62%; }
+.st-town { --c: clamp(0, (var(--p) - .64) / .07, 1); }
+.tw-map { transform: translate(-50%, calc(-50% - var(--c) * 9vh)) perspective(900px) rotateX(calc(35deg - var(--p) * 35deg)) scale(calc((.85 + var(--p) * .2) * (1 - var(--c) * .18))); }
+.st-choice { --c: clamp(0, (var(--p) - .64) / .07, 1); }
+.ch-card { transform: translate(-50%, calc(-50% - var(--c) * 8vh)) rotate(calc(-6deg + clamp(0, var(--p) / .3, 1) * 6deg)) scale(calc((.8 + clamp(0, var(--p) / .3, 1) * .2) * (1 - var(--c) * .12))); }
