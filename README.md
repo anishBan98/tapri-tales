@@ -1,3 +1,17 @@
+# Tapri Tales
+
+Story-led strategy game for MBA students. You are Aman, running Raghu Kaka's **Lakshmi Tea Stall** in Gulabganj, 2001.
+
+## Play / deploy
+- The playable game is the static site in `game/` (no build step). Vercel serves it via `vercel.json` (`outputDirectory: game`).
+- Run locally: `cd game && python3 -m http.server 8765`, then open http://localhost:8765
+- 6 five-day campaigns, painted comic art, rush-hour service, Bhav Taal haggling, Ludo-style board, ledger with bar charts.
+- Engine check: `node scripts/sim.mjs`
+
+The earlier Vite prototype (`src/`) is kept for reference only.
+
+---
+
 # Tapri Tales — Development Build 0.1.0
 
 A story-driven strategy arcade game set in Gulabganj, 2001.
