@@ -931,3 +931,37 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
 @media (min-width: 900px) { .ch-art { margin: -1.6rem -1.6rem 0; } }
 @media (max-width: 899px) and (min-height: 521px) { .ch-card { top: 43%; } }
 .dw-cup { display: none; }
+/* ---- readability: captions sit on comic caption boxes ---- */
+.st-line { text-shadow: none; }
+.st-line span { display: table; margin: 0 auto .35rem; padding: .15em .55em .2em; background: #2b1a12; color: #fff3c4; border: 3px solid #f2a922; border-radius: 12px; box-shadow: 0 5px 0 rgba(0,0,0,.55); }
+.st-line span + span { background: #f2a922; color: #2b1a12; border-color: #2b1a12; }
+.st-keys .l3 { color: inherit; }
+
+/* ---- hero: stacked layout, nothing overlaps; title in two colours with ink outline ---- */
+.st-hero .st-pin { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.4rem, 1.6vh, 1rem); padding: calc(var(--safe-top) + 3vh) 1rem calc(2.6rem + var(--safe-bot)); }
+.st-hero .h-board, .st-hero .h-head, .st-hero .h-cast, .st-hero .h-menu { position: relative; left: auto; right: auto; top: auto; bottom: auto; }
+.st-hero .h-board { width: min(66vw, 30vh, 380px); transform: scale(calc(1 + var(--z) * .3)); flex: none; }
+.st-hero .h-head { transform: translateY(calc(var(--z) * -60px)); }
+.st-hero .h-menu { transform: translateY(calc(var(--z) * 40vh)); width: min(420px, 100%); }
+.st-hero .game-name { font-size: clamp(3rem, min(14vw, 9vh), 6.4rem); }
+.st-hero .game-name .g1, .st-hero .game-name .g2 { -webkit-text-stroke: .045em #2b1a12; paint-order: stroke fill; text-shadow: 0 .08em 0 #2b1a12, 0 .14em 0 rgba(0,0,0,.35); }
+.st-hero .game-name .g1 { color: #f2a922; }
+.st-hero .game-name .g2 { color: #e8573f; }
+.st-hero .h-tag { display: inline-block; background: #fff3c4; color: #2b1a12; padding: .15em .7em; border-radius: 999px; border: 2px solid #2b1a12; font-size: clamp(.95rem, 3.8vw, 1.25rem); margin-top: .6rem; }
+@media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
+  .st-hero .st-pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "board head" "board cast" "board menu"; align-content: center; justify-items: start; column-gap: 4vw; padding-inline: max(4vw, calc(50% - 600px)); }
+  .st-hero .h-board { grid-area: board; justify-self: center; width: min(40vw, 60vh, 560px); }
+  .st-hero .h-head { grid-area: head; text-align: left; } .st-hero .h-head .game-name { justify-content: flex-start; }
+  .st-hero .h-cast { grid-area: cast; display: flex; padding-left: 8px; }
+  .st-hero .h-menu { grid-area: menu; }
+}
+@media (orientation: landscape) and (max-height: 520px) { .st-hero .h-board { width: min(36vw, 70vh); } .st-hero .h-cast { display: none; } .st-hero .game-name { font-size: 3rem; } }
+@media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
+  .st-hero .st-pin { grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: "board ." "board head" "board cast" "board menu" "board ."; row-gap: 1.2rem; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .st-hero .st-pin { padding-top: .8rem; padding-bottom: 1.8rem; row-gap: .6rem; }
+  .st-hero .h-tag { white-space: nowrap; font-size: .85rem; }
+}
+.tw-map { width: min(86vw, 470px, 60vh); }
+@media (min-width: 900px) { .tw-map { width: min(40vw, 560px, 58vh); top: 48%; } }
