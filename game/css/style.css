@@ -1009,3 +1009,19 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
 .coach-hint .up { color: var(--good); } .coach-hint .dn { color: var(--bad); }
 @media (prefers-reduced-motion: reduce) { .coach-hole, .coach-tip, .dl-steps li { animation: none; transition: none; } }
 .coach-tip.noarrow::before { display: none; }
+/* top bar never pushes ? and settings off narrow screens */
+.topbar > * { flex: none; }
+.topbar .daychip { flex: 0 1 auto; min-width: 0; }
+.topbar .daychip > span:last-child { min-width: 0; overflow: hidden; }
+.topbar .daychip .dact, .topbar .daychip .dphase { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .guide-btn { margin-left: auto; }
+@media (max-width: 400px) {
+  .topbar { gap: .3rem; padding-left: .45rem; padding-right: .45rem; }
+  .topbar .daychip { padding-right: .45rem; } .topbar .daychip .dnum { width: 28px; height: 28px; font-size: 1rem; }
+  .topbar .daychip .dact { font-size: .85rem; }
+  .topbar .pill.cash { font-size: .85rem; padding-right: .45rem; } .topbar .pill.cash .ic { width: 18px !important; height: 18px !important; }
+  .topbar .tokens .ic { width: 18px !important; height: 18px !important; }
+  .topbar .icon-btn.bare { width: 32px; } .topbar .icon-btn.bare .ic { width: 26px !important; height: 26px !important; }
+  .topbar .guide-btn { width: 30px; height: 30px; font-size: 1.1rem; }
+}
+@media (max-width: 340px) { .topbar .wx-pill { display: none; } .topbar .daychip .dphase { display: none; } }
