@@ -965,3 +965,6 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
 }
 .tw-map { width: min(86vw, 470px, 60vh); }
 @media (min-width: 900px) { .tw-map { width: min(40vw, 560px, 58vh); top: 48%; } }
+/* secondary buttons: two equal halves, lined up under the main button */
+.h-menu .pair, .e-menu .pair, .title-menu .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; width: 100%; }
+.h-menu .pair .btn, .e-menu .pair .btn, .title-menu .pair .btn { width: 100%; justify-content: center; white-space: nowrap; }
