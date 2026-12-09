@@ -930,3 +930,4 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
 }
 @media (min-width: 900px) { .ch-art { margin: -1.6rem -1.6rem 0; } }
 @media (max-width: 899px) and (min-height: 521px) { .ch-card { top: 43%; } }
+.dw-cup { display: none; }

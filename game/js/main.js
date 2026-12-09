@@ -79,7 +79,6 @@ function titleView() {
   <section class="st st-dawn">
     <div class="st-pin">
       <div class="dw-art">${tapriScene({ upgrades: [], weather: 'dhoop', sign: META.sign, time: 'day' })}</div>
-      <img class="dw-cup" src="img/tiles/pawn_kulhad.webp" alt="">
       <p class="st-line l1"><span>Gulabganj, 2001.</span><span>Chai at every corner.</span></p>
       <p class="st-line l2"><span>Raghu Kaka’s stall</span><span>has poured since 1979.</span></p>
     </div>
