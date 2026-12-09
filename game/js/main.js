@@ -1,6 +1,6 @@
 // Tapri Tales client: screens, flow and animation. All rules live in engine.js.
 import * as E from './engine.js';
-import { MENU, STOCK, UPGRADES, PRICE_LEVELS, WEATHER, CAST, LOCATIONS, LOOP, AMBITIONS, ACTS, ACT_HI, LABELS, CUPS, SIGNS, BACKSTORY, relWord } from './content.js';
+import { MENU, STOCK, UPGRADES, PRICE_LEVELS, WEATHER, CAST, LOCATIONS, LOOP, AMBITIONS, ambText, ACTS, ACT_HI, LABELS, CUPS, SIGNS, BACKSTORY, relWord } from './content.js';
 import { imgBoard, TRACK, atIndex } from './imgboard.js';
 import { face, pawn, board, locScene, tapriScene, icon, khabarArt, WEATHER_IC, LOOP_D, INK } from './art.js';
 import { serviceIntro, runService } from './service.js';
@@ -173,7 +173,7 @@ function campaignSheet(id) {
     <div class="row small"><span class="tag cream">${c.theme}</span><span class="tag cream">5 days · 60–90 min</span></div>
     <h3 style="margin:.9rem 0 .3rem;font-size:1.1rem">Who’s in it</h3><div class="people">${c.featured.map((f) => `<div class="person">${face(f, { size: 50 })}<span>${CAST[f].name}</span></div>`).join('')}</div>
     <h3 style="margin:.6rem 0 .4rem;font-size:1.1rem">Pick your ambition</h3>
-    <div class="amb-pick">${ambs.map((a) => { const A = AMBITIONS[a]; const ok = unlocked(a); return `<button class="amb-opt ${ok ? '' : 'lockd'}" data-amb="${a}" aria-pressed="${U.amb === a}" ${ok ? '' : 'disabled'}>${icon(ok ? A.icon : 'lock', 34)}<div><div style="font-weight:800">${A.name}</div><div class="small muted">${ok ? A.text : 'Find more endings to unlock'}</div></div></button>`; }).join('')}</div>
+    <div class="amb-pick">${ambs.map((a) => { const A = AMBITIONS[a]; const ok = unlocked(a); return `<button class="amb-opt ${ok ? '' : 'lockd'}" data-amb="${a}" aria-pressed="${U.amb === a}" ${ok ? '' : 'disabled'}>${icon(ok ? A.icon : 'lock', 34)}<div><div style="font-weight:800">${A.name}</div><div class="small muted">${ok ? ambText(a, c) : 'Find more endings to unlock'}</div></div></button>`; }).join('')}</div>
     <h3 style="margin:.9rem 0 .3rem;font-size:1.1rem">Side objectives</h3>${(c.side || []).slice(0, 2).map((x) => `<div class="kv small"><span>${x.text}</span></div>`).join('')}
     <button class="btn primary block xl" style="margin-top:1rem" data-start="${c.id}">Begin · Din 1</button></div>`);
 }
@@ -330,6 +330,11 @@ function openScene(b, { at = G.loc } = {}) {
       chs.innerHTML = b.choices.map((ch, k) => { const okReq = E.check(G, ch.req); const okCash = E.affordable(G, ch); const ok = okReq && okCash; return `<button class="choice" data-k="${k}" ${ok ? '' : 'disabled'}><div class="lbl">${esc(ch.label)}${ch.bhav ? ` <span class="tag teal">Bhav Taal</span>` : ''}</div>
         <div class="hm">${(ch.hits || []).map((h) => `<span class="h">${esc(h)}</span>`).join('')}${(ch.misses || []).filter((m) => m && m !== '—').map((m) => `<span class="m">${esc(m)}</span>`).join('')}</div>${ok ? '' : `<div class="lock">${okReq ? `Needs ${rs(E.choiceCost(G, ch))} in the galla` : lockReason(ch.req)}</div>`}</button>`; }).join('');
       chs.querySelectorAll('.choice').forEach((n) => n.addEventListener('click', () => pick(+n.dataset.k)));
+      // If nothing can be picked right now (not enough cash, missing requirement), never trap the player.
+      if (!chs.querySelector('.choice:not([disabled])')) {
+        chs.insertAdjacentHTML('beforeend', `<button class="btn block" data-later>Not now · come back later</button>`);
+        chs.querySelector('[data-later]').addEventListener('click', () => { play('page'); el.remove(); resolve(null); });
+      }
       setTimeout(() => chs.querySelector('.choice:not([disabled])')?.focus?.(), 50);
     }
     function pick(k) {
@@ -632,7 +637,7 @@ function endingView() {
     <p style="font-size:1.08rem;margin:.8rem 0 0">${esc(en.text)}</p></div>
     <div class="card epi">${en.epilogue.map((p, i) => `<p style="animation-delay:${0.5 + i * 0.35}s">${esc(p)}</p>`).join('')}</div>
     <div class="card"><h3>Your Lakshmi Tea Stall</h3>${hbars(Object.entries(en.dims).map(([k, v]) => ({ label: k, pct: v, color: { Wealth: 'var(--leaf)', Reputation: 'var(--teal)', Loyalty: 'var(--rani)', Operations: 'var(--saffron)', Growth: 'var(--chili)' }[k] || 'var(--teal)', text: Math.round(v) })))}<div class="kv"><span>Final galla</span><b class="num">${rs(en.m.cash)}</b></div><div class="kv"><span>Profit over the week</span><b class="num" style="color:${en.m.profit >= 0 ? 'var(--good)' : 'var(--bad)'}">${en.m.profit >= 0 ? '+' : ''}${rs(en.m.profit)}</b></div></div>
-    <div class="card amb-card"><div class="row" style="flex-wrap:nowrap">${icon(A.icon, 44)}<div class="grow"><div class="tiny" style="font-weight:800;text-transform:uppercase">Ambition</div><h3>${A.name}</h3><div class="small">${A.text}</div></div><span class="tag ${en.ambOk ? 'leaf' : 'chili'}">${en.ambOk ? 'Achieved' : 'Not this time'}</span></div>
+    <div class="card amb-card"><div class="row" style="flex-wrap:nowrap">${icon(A.icon, 44)}<div class="grow"><div class="tiny" style="font-weight:800;text-transform:uppercase">Ambition</div><h3>${A.name}</h3><div class="small">${ambText(en.ambition, c)}</div></div><span class="tag ${en.ambOk ? 'leaf' : 'chili'}">${en.ambOk ? 'Achieved' : 'Not this time'}</span></div>
       ${en.side.map((x) => `<div class="kv small"><span>${esc(x.text)}</span><b style="color:${x.ok ? 'var(--good)' : 'var(--bad)'}">${x.ok ? '✓' : '✗'}</b></div>`).join('')}</div>
     <div class="card"><h3>The people</h3><div class="rel-grid" style="margin-top:.4rem">${en.chars.map((ch) => `<div class="rel">${face(ch.id, { size: 44 })}<div><div class="nm">${CAST[ch.id].name}</div><div class="w ${['Close', 'Like family'].includes(ch.word) ? 'close' : ['Wary', 'Hurt'].includes(ch.word) ? 'hurt' : ''}">${ch.word}</div></div></div>`).join('')}</div></div>
     ${en.decisions.length ? `<div class="card"><h3>Big decisions</h3>${en.decisions.map((d) => `<div class="kv small"><span>Din ${d.day} · ${esc(d.beat)}</span><b style="text-align:right;max-width:55%">${esc(d.choice)}</b></div>`).join('')}</div>` : ''}
@@ -654,7 +659,7 @@ function diaryPanel() {
   let body = '';
   if (t === 'story') {
     const byDay = {}; for (const d of G.diary) (byDay[d.day] ||= []).push(d);
-    body = `<div class="card amb-card"><div class="row" style="flex-wrap:nowrap">${icon(A.icon, 44)}<div class="grow"><div class="tiny" style="font-weight:800;text-transform:uppercase">Your ambition</div><h3>${A.name}</h3><div class="small">${A.text}</div></div></div>
+    body = `<div class="card amb-card"><div class="row" style="flex-wrap:nowrap">${icon(A.icon, 44)}<div class="grow"><div class="tiny" style="font-weight:800;text-transform:uppercase">Your ambition</div><h3>${A.name}</h3><div class="small">${ambText(G.ambition, c)}</div></div></div>
       <div class="bar" style="margin-top:.5rem"><i style="width:${Math.round(A.progress(m) * 100)}%;background:var(--chili)"></i></div>
       ${(c.side || []).filter((x) => G.side.includes(x.id)).map((x) => `<div class="kv small"><span>${esc(x.text)}</span><b>${x.check(G, m) ? '✓' : '…'}</b></div>`).join('')}</div>
       <div class="card"><h3>Story so far</h3><div class="timeline" style="margin-top:.4rem">${Object.keys(byDay).map((d) => `<div class="dh">Din ${d}</div>${byDay[d].map((e) => `<div class="ev ${e.k}">${esc(e.t)}</div>`).join('')}`).join('') || '<p class="muted small">Nothing yet. The day has just begun.</p>'}</div></div>`;
@@ -680,8 +685,8 @@ function yaadeinView() {
   return `<div class="topbar"><button class="icon-btn" data-go="title" aria-label="Back">←</button><h2 style="font-size:1.5rem">Gulabganj Ki Yaadein</h2></div>
   <div class="screen"><div class="card"><div class="row between"><h3>Endings found</h3><span class="tag">${n} total</span></div>
     ${E.CAMPAIGNS.map((c) => `<div style="margin-top:.6rem"><b>${c.title}</b><div class="row" style="gap:.3rem;margin-top:.25rem">${c.endings.map((e) => (META.endings[c.id] || []).includes(e.id) ? `<span class="tag ${e.label === 'thriving' ? 'leaf' : e.label === 'missed' ? 'cream' : 'teal'}">${esc(e.title)}</span>` : '<span class="tag cream" style="opacity:.6">? ? ?</span>').join('')}</div></div>`).join('')}</div>
-    <div class="card"><h3>Your chai cup</h3><p class="small muted" style="margin:.2rem 0 .5rem">The pawn that hops around the board.</p><div class="row">${Object.entries(CUPS).map(([k, c]) => `<button class="amb-opt ${n >= c.need ? '' : 'lockd'}" data-cup="${k}" aria-pressed="${META.cup === k}" ${n >= c.need ? '' : 'disabled'} style="flex-direction:column;min-width:96px">${pawn(k, 34)}<span class="tiny" style="font-weight:800">${c.name}</span>${n >= c.need ? '' : `<span class="tiny">${c.need} endings</span>`}</button>`).join('')}</div></div>
-    <div class="card"><h3>Signboard</h3><div class="row" style="margin-top:.4rem">${Object.entries(SIGNS).map(([k, s]) => `<button class="amb-opt ${n >= s.need ? '' : 'lockd'}" data-sign="${k}" aria-pressed="${META.sign === k}" ${n >= s.need ? '' : 'disabled'} style="flex-direction:column;min-width:96px"><span style="display:block;width:70px;height:22px;border:2.5px solid ${INK};border-radius:4px;background:${s.bg}"></span><span class="tiny" style="font-weight:800">${s.name}</span>${n >= s.need ? '' : `<span class="tiny">${s.need} endings</span>`}</button>`).join('')}</div></div>
+    <div class="card"><h3>Your chai cup</h3><p class="small muted" style="margin:.2rem 0 .5rem">The pawn that hops around the board.</p><div class="row">${Object.entries(CUPS).map(([k, c]) => `<button class="amb-opt ${n >= c.need ? '' : 'lockd'}" data-cup="${k}" aria-pressed="${META.cup === k}" ${n >= c.need ? '' : 'disabled'} style="flex-direction:column;min-width:96px">${pawn(k, 34)}<span class="tiny" style="font-weight:800">${c.name}</span>${n >= c.need ? '' : `<span class="tiny">${c.need} ${c.need === 1 ? 'ending' : 'endings'}</span>`}</button>`).join('')}</div></div>
+    <div class="card"><h3>Signboard</h3><div class="row" style="margin-top:.4rem">${Object.entries(SIGNS).map(([k, s]) => `<button class="amb-opt ${n >= s.need ? '' : 'lockd'}" data-sign="${k}" aria-pressed="${META.sign === k}" ${n >= s.need ? '' : 'disabled'} style="flex-direction:column;min-width:96px"><span style="display:block;width:70px;height:22px;border:2.5px solid ${INK};border-radius:4px;background:${s.bg}"></span><span class="tiny" style="font-weight:800">${s.name}</span>${n >= s.need ? '' : `<span class="tiny">${s.need} ${s.need === 1 ? 'ending' : 'endings'}</span>`}</button>`).join('')}</div></div>
     <div class="card"><h3>Backstories</h3><p class="small muted" style="margin:.2rem 0 .5rem">Finish a story to learn more about the people in it.</p><div class="rel-grid">${Object.entries(BACKSTORY).map(([id, t]) => knownChars.has(id) ? `<details class="rel" style="display:block"><summary class="row" style="flex-wrap:nowrap;cursor:pointer">${face(id, { size: 40 })}<span class="nm">${CAST[id].name}</span></summary><p class="small" style="margin:.4rem 0 0">${esc(t)}</p></details>` : `<div class="rel" style="opacity:.55">${icon('lock', 36)}<span class="nm">???</span></div>`).join('')}</div></div>
     <div class="card"><h3>Rush Hour practice</h3><p class="small muted" style="margin:.2rem 0 .6rem">Play the counter on its own. Nothing is saved except bragging rights.</p><button class="btn teal" data-go="practice">${icon('kettle', 22)} Practice the rush</button></div></div>`;
 }

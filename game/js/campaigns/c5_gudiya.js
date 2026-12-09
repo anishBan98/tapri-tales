@@ -1,6 +1,6 @@
 // Campaign 5: Gudiya Ka Sapna. Partnership, investment and trust.
 export default {
-  id: 'gudiya', n: 5, title: 'Gudiya Ka Sapna', hi: "Gudiya's dream", cover: 'dream',
+  id: 'gudiya', n: 5, title: 'Gudiya Ka Sapna', hi: "Gudiya's dream", cover: 'dream', targets: { paisa: 520, adda: 2 },
   tagline: 'A sketchbook full of signboards. No money, no shop. Yet.',
   blurb: 'Gudiya wants to start a small printing and design business. She needs capital, customers and courage. Lakshmi Tea Stall needs investment too.',
   theme: 'Partnership, investment and trust',

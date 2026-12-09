@@ -38,6 +38,8 @@ export function authoredLine(s, who) {
 let aiOk = null;
 export async function aiAvailable() {
   if (aiOk != null) return aiOk;
+  // The static build ships no dialogue API; only probe when a host page opts in.
+  if (!window.TT_AI_API) { aiOk = false; return aiOk; }
   try { const res = await fetch('api/dialogue', { method: 'GET' }); aiOk = res.ok && (await res.json()).ok === true; } catch { aiOk = false; }
   return aiOk;
 }

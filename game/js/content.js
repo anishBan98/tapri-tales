@@ -157,21 +157,28 @@ export function relWord(r) {
   return 'Hurt';
 }
 
+const tg = (m, k, d) => (m && m.t && m.t[k]) || d;
+const NUMW = { 2: 'two', 3: 'three', 4: 'four' };
+// Ambition text with this campaign's own targets filled in
+export function ambText(id, campaign) {
+  const A = AMBITIONS[id]; const t = { ...(A.def || {}), ...((campaign && campaign.targets) || {}) };
+  return A.text.replace(/\{(\w+)\}/g, (_, k) => (k === 'adda' ? NUMW[t[k]] || t[k] : Number(t[k]).toLocaleString('en-IN')));
+}
 export const AMBITIONS = {
   favourite: { name: 'The Neighbourhood Favourite', focus: 'Loyalty and reputation', text: 'End with loyalty and reputation both strong.', icon: 'heart',
     check: (m) => m.loyalty >= 62 && m.rep >= 60, progress: (m) => Math.min(1, (m.loyalty / 62 + m.rep / 60) / 2) },
-  paisa: { name: 'Paisa Hi Paisa', focus: 'Financial strength', text: 'Finish with at least Rs. 1,200 more than you started with.', icon: 'coin',
-    check: (m) => m.profit >= 1200, progress: (m) => Math.max(0, Math.min(1, m.profit / 1200)) },
+  paisa: { name: 'Paisa Hi Paisa', focus: 'Financial strength', text: 'Finish with at least Rs. {paisa} more than you started with.', icon: 'coin', def: { paisa: 1200 },
+    check: (m) => m.profit >= tg(m, 'paisa', 1200), progress: (m) => Math.max(0, Math.min(1, m.profit / tg(m, 'paisa', 1200))) },
   master: { name: 'The Master Chaiwala', focus: 'Quality and operations', text: 'Average 80% of customers served with good chai.', icon: 'kettle',
     check: (m) => m.ops >= 74, progress: (m) => Math.min(1, m.ops / 74) },
   expansionist: { name: 'The Expansionist', focus: 'Growth', text: 'Build the tapri up: upgrades, new items, new ventures.', icon: 'sign',
     check: (m) => m.growth >= 60, progress: (m) => Math.min(1, m.growth / 60) },
   champion: { name: "The People's Champion", focus: 'Community impact', text: 'Stand by the neighbourhood when it counts, at least four times.', icon: 'hands',
     check: (m) => m.community >= 4, progress: (m) => Math.min(1, m.community / 4) },
-  comeback: { name: 'The Comeback', focus: 'Turn it around', text: 'Start the week Rs. 400 short and still finish Rs. 900 up.', icon: 'rise',
-    start: { cash: -400 }, check: (m) => m.profit >= 900, progress: (m) => Math.max(0, Math.min(1, m.profit / 900)) },
-  adda: { name: 'The Social Adda', focus: 'A neighbourhood hub', text: 'Be close with at least three people by the end.', icon: 'bench',
-    check: (m) => m.closeCount >= 3, progress: (m) => Math.min(1, m.closeCount / 3) },
+  comeback: { name: 'The Comeback', focus: 'Turn it around', text: 'Start the week Rs. 400 short and still finish Rs. {comeback} up.', icon: 'rise', def: { comeback: 900 },
+    start: { cash: -400 }, check: (m) => m.profit >= tg(m, 'comeback', 900), progress: (m) => Math.max(0, Math.min(1, m.profit / tg(m, 'comeback', 900))) },
+  adda: { name: 'The Social Adda', focus: 'A neighbourhood hub', text: 'Be close with at least {adda} people by the end.', icon: 'bench', def: { adda: 3 },
+    check: (m) => m.closeCount >= tg(m, 'adda', 3), progress: (m) => Math.min(1, m.closeCount / tg(m, 'adda', 3)) },
 };
 
 export const ACTS = ['Nayi Shuruaat', 'Gali Gali Mein', 'Bawaal', 'Faisla', 'Anjaam'];

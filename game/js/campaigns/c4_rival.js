@@ -1,6 +1,6 @@
 // Campaign 4: Chhotu Lal Ka Challenge. Competition and differentiation.
 export default {
-  id: 'rival', n: 4, title: 'Chhotu Lal Ka Challenge', hi: "Chhotu Lal's challenge", cover: 'rival',
+  id: 'rival', n: 4, title: 'Chhotu Lal Ka Challenge', hi: "Chhotu Lal's challenge", cover: 'rival', targets: { paisa: 400 },
   tagline: 'A shiny new stall across the chowk. One-rupee chai.',
   blurb: 'Chhotu Lal opens right opposite with a gleaming boiler and rock-bottom prices. Customers start drifting. Fight on price, quality, speed, loyalty, or try something nobody expects.',
   theme: 'Competition and differentiation',

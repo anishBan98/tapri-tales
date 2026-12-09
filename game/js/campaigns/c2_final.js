@@ -1,6 +1,6 @@
 // Campaign 2: Sunday Ka Final. Community, sponsorship and event operations.
 export default {
-  id: 'final', n: 2, title: 'Sunday Ka Final', hi: "The Sunday final", cover: 'cricket',
+  id: 'final', n: 2, title: 'Sunday Ka Final', hi: "The Sunday final", cover: 'cricket', targets: { paisa: 500, adda: 2 },
   tagline: 'Bunty’s team is in the final. The stove is coughing.',
   blurb: 'Sponsor the team, cater the final, fix the stall. There is money for maybe two of the three.',
   theme: 'Sponsorship, forecasting and event operations',

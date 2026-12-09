@@ -102,7 +102,7 @@ export function metrics(s) {
   const profit = s.cash - s.startCash;
   const closeCount = Object.entries(s.rel).filter(([id, r]) => id !== 'aman' && (r.t + r.w + r.r) >= 5).length;
   return { cash: s.cash, profit, rep: round(s.rep), loyalty: round(s.loyalty), ops: round(ops), growth: round(growth),
-    community: s.community, comp: s.comp, closeCount, wealth: round(clamp(50 + profit / 30, 0, 100)), day: s.day };
+    community: s.community, comp: s.comp, closeCount, wealth: round(clamp(50 + profit / 30, 0, 100)), day: s.day, t: { ...(campaignOf(s).targets || {}) } };
 }
 function val(s, key, m) {
   if (key.startsWith('f.')) return Number(s.flags[key.slice(2)] || 0);
