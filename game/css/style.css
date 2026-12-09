@@ -981,3 +981,31 @@ body:has(.scene-overlay) .scene-overlay .top .tag.cream { visibility: visible; }
 .tw-map { transform: translate(-50%, calc(-50% - var(--c) * 9vh)) perspective(900px) rotateX(calc(35deg - var(--p) * 35deg)) scale(calc((.85 + var(--p) * .2) * (1 - var(--c) * .18))); }
 .st-choice { --c: clamp(0, (var(--p) - .64) / .07, 1); }
 .ch-card { transform: translate(-50%, calc(-50% - var(--c) * 8vh)) rotate(calc(-6deg + clamp(0, var(--p) / .3, 1) * 6deg)) scale(calc((.8 + clamp(0, var(--p) / .3, 1) * .2) * (1 - var(--c) * .12))); }
+
+/* ---------- first-time guide ---------- */
+.coach { position: fixed; inset: 0; z-index: 400; }
+.coach-hole { position: fixed; border-radius: 16px; box-shadow: 0 0 0 4px #f2a922, 0 0 0 9999px rgba(30,16,10,.74); transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; pointer-events: none; animation: holePulse 1.6s ease-in-out infinite; }
+@keyframes holePulse { 50% { box-shadow: 0 0 0 8px rgba(242,169,34,.7), 0 0 0 9999px rgba(30,16,10,.74); } }
+.coach-tip { position: fixed; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink), 0 18px 40px rgba(0,0,0,.4); padding: .8rem .95rem .85rem; transition: top .35s ease, left .35s ease; animation: bubblePop .3s cubic-bezier(.2,1.7,.4,1); }
+.coach-tip::before { content: ''; position: absolute; top: -12px; left: var(--ax, 50%); width: 20px; height: 20px; margin-left: -10px; background: var(--paper); border-left: 3px solid var(--ink); border-top: 3px solid var(--ink); transform: rotate(45deg); }
+.coach-tip.up::before { top: auto; bottom: -12px; transform: rotate(225deg); }
+.ct-top { display: flex; justify-content: space-between; align-items: center; }
+.ct-n { font-weight: 800; font-size: .8rem; color: var(--chili); }
+.ct-skip { background: none; border: 0; font: inherit; font-weight: 700; font-size: .85rem; color: var(--ink2); text-decoration: underline; padding: .2rem; cursor: pointer; }
+.coach-tip h4 { margin: .2rem 0 .15rem; font-family: var(--display); font-weight: 400; font-size: 1.35rem; line-height: 1.1; }
+.coach-tip p { margin: 0 0 .55rem; font-size: 1rem; line-height: 1.35; }
+.ct-dots { display: flex; gap: .3rem; margin-bottom: .55rem; } .ct-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(43,26,18,.2); } .ct-dots i.on { background: var(--chili); width: 20px; border-radius: 6px; }
+.ct-btns { display: flex; justify-content: space-between; gap: .5rem; } .ct-btns .btn { min-width: 6.5rem; }
+.guide-btn { width: 36px; height: 36px; font-family: var(--display); font-size: 1.3rem; background: #f2a922; color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink); flex: none; }
+.guide-mini { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: #f2a922; border: 2px solid var(--ink); font-family: var(--display); font-weight: 400; }
+/* day loop card */
+.day-loop h3 { margin: .45rem 0 .5rem; font-size: 1.35rem; }
+.dl-steps { list-style: none; margin: 0 0 .4rem; padding: 0; display: grid; gap: .5rem; }
+.dl-steps li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: .55rem; padding: .45rem .6rem; border: 2px solid var(--ink); border-radius: 14px; background: #fff8e6; animation: fadeUp .45s var(--d) both; }
+.dl-n { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--chili); color: #fff; font-weight: 800; font-size: .9rem; border: 2px solid var(--ink); }
+.dl-steps b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.15rem; line-height: 1.05; } .dl-steps span { font-size: .92rem; color: var(--ink2); font-weight: 600; }
+/* first-choice hint */
+.coach-hint { display: flex; gap: .45rem; align-items: flex-start; background: #ffe9a6; border: 2px dashed var(--ink); border-radius: 12px; padding: .45rem .6rem; font-size: .9rem; font-weight: 600; margin-bottom: .5rem; }
+.coach-hint .up { color: var(--good); } .coach-hint .dn { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .coach-hole, .coach-tip, .dl-steps li { animation: none; transition: none; } }
+.coach-tip.noarrow::before { display: none; }

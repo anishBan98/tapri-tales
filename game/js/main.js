@@ -49,7 +49,7 @@ function render() {
   else if (s === 'yaadein') app.innerHTML = yaadeinView();
   else if (s === 'help') app.innerHTML = helpView();
   else if (s === 'ending') app.innerHTML = endingView();
-  else if (s === 'game') { app.innerHTML = gameView(); afterBoard(); }
+  else if (s === 'game') { app.innerHTML = gameView(); afterBoard(); maybeCoach(); }
   window.scrollTo?.(0, 0);
 }
 
@@ -185,7 +185,7 @@ function topbar() {
   const toks = G.phase === 'explore' ? `<span class="tokens" aria-label="${G.actions} actions left">${Array.from({ length: Math.max(3, G.actions) }, (_, i) => `<span class="tk ${i < G.actions ? '' : 'spent'}">${icon('kulhad', 22)}</span>`).join('')}</span>` : `<span class="pill wx-pill">${icon(WEATHER_IC[G.weather], 22)}<span>${WEATHER[G.weather].name}</span></span>`;
   return `<div class="topbar"><div class="daychip"><span class="dnum">${d}</span><span><div class="dact">${act}</div><div class="dphase">${phaseName}</div></span></div>
     <span class="pill cash ${G.cash < 0 ? 'neg' : ''}" id="cashPill">${icon('coin', 22)}<b class="num">${rs(G.cash)}</b></span>${toks}
-    <button class="icon-btn bare" data-go="settings" aria-label="Menu">${icon('gear', 30)}</button></div>`;
+    <button class="icon-btn guide-btn" data-go="guide" aria-label="How this screen works">?</button><button class="icon-btn bare" data-go="settings" aria-label="Menu">${icon('gear', 30)}</button></div>`;
 }
 function tabs() {
   const t = (k, ic, lbl, dot) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${U.tab === k}">${icon(ic, 26)}${lbl}${dot ? '<span class="dot"></span>' : ''}</button>`;
@@ -330,6 +330,7 @@ function openScene(b, { at = G.loc } = {}) {
       chs.innerHTML = b.choices.map((ch, k) => { const okReq = E.check(G, ch.req); const okCash = E.affordable(G, ch); const ok = okReq && okCash; return `<button class="choice" data-k="${k}" ${ok ? '' : 'disabled'}><div class="lbl">${esc(ch.label)}${ch.bhav ? ` <span class="tag teal">Bhav Taal</span>` : ''}</div>
         <div class="hm">${(ch.hits || []).map((h) => `<span class="h">${esc(h)}</span>`).join('')}${(ch.misses || []).filter((m) => m && m !== '—').map((m) => `<span class="m">${esc(m)}</span>`).join('')}</div>${ok ? '' : `<div class="lock">${okReq ? `Needs ${rs(E.choiceCost(G, ch))} in the galla` : lockReason(ch.req)}</div>`}</button>`; }).join('');
       chs.querySelectorAll('.choice').forEach((n) => n.addEventListener('click', () => pick(+n.dataset.k)));
+      if (!(META.coach || {}).choice) { chs.insertAdjacentHTML('afterbegin', `<div class="coach-hint">${icon('star', 20)}<span><b class="up">▲</b> what you may gain · <b class="dn">▼</b> what you may lose. No answer is “right”. People remember.</span></div>`); META.coach = { ...(META.coach || {}), choice: true }; saveMeta(); }
       // If nothing can be picked right now (not enough cash, missing requirement), never trap the player.
       if (!chs.querySelector('.choice:not([disabled])')) {
         chs.insertAdjacentHTML('beforeend', `<button class="btn block" data-later>Not now · come back later</button>`);
@@ -392,6 +393,7 @@ async function curtain() {
 async function morningFlow() {
   if (U.busy) return; U.busy = true;
   try {
+    if (G.day === 1 && !(META.coach || {}).loop) { await dayLoopCard(); META.coach = { ...(META.coach || {}), loop: true }; saveMeta(); }
     await curtain();
     const d = E.dayData(G); const k = d.khabar; const fc = E.forecastWords(G); const W = WEATHER[G.weather];
     const news = (G.morningNews || []).filter(Boolean);
@@ -415,6 +417,102 @@ async function morningFlow() {
     E.finishKhabar(G); save();
     U.tab = 'tapri'; render();
   } finally { U.busy = false; }
+}
+
+
+// ---------- first-time guide: a spotlight that walks through each screen ----------
+const DAY_LOOP = [['news', 'Subah', 'Read the news. Stock the shelf, set prices.'], ['kettle', 'Rush hour', 'Brew, pour, serve the morning crowd.'], ['map', 'Gulabganj', 'Visit 3 places. Meet people, make choices.'], ['ledger', 'Hisaab', 'See the day’s money and mood. Sleep.']];
+function dayLoopCard() {
+  return modal(`<div class="card day-loop"><span class="tag chili">How a day works</span><h3>5 days. Every day has 4 steps.</h3>
+    <ol class="dl-steps">${DAY_LOOP.map(([ic, h, t], i) => `<li style="--d:${i * 0.12}s"><span class="dl-n">${i + 1}</span>${icon(ic, 46)}<div><b>${h}</b><span>${t}</span></div></li>`).join('')}</ol>
+    <p class="small muted" style="margin:.3rem 0 .8rem">Day 5 decides how your story ends. Tap <b class="guide-mini">?</b> at the top any time for help.</p>
+    <button class="btn primary block" data-m="ok">Shutter up, let’s start ▸</button></div>`);
+}
+function coachKey() { return G.phase === 'subah' ? 'prep' : G.phase === 'explore' ? 'board' : G.phase === 'hisaab' ? 'hisaab' : 'prep'; }
+function coachSteps(k) {
+  const mobile = !isWide();
+  if (k === 'prep') return [
+    ['.daychip', `Day ${G.day} of 5`, 'Each day: plan here, then the morning rush, then the town, then the hisaab.'],
+    ['#cashPill', 'Your galla', 'This is your cash. Stock, upgrades and some choices cost money.'],
+    ['.shelf', 'Stock the shelf', 'Tap + to buy. A red “spoils” tag means it goes bad overnight.'],
+    ['[data-act="restock"]', 'Not sure what to buy?', 'Raghu Kaka’s list fills the shelf for today in one tap.'],
+    ['.seg:has([data-price])', 'Set prices', 'Sasta brings crowds. Mehenga brings more per cup but fewer people.'],
+    ['[data-act="open"]', 'Open the shop', 'Ready? This starts the morning rush. You can play it or let Sushila Kaki run it.'],
+  ];
+  if (k === 'board') return [
+    ['.board-wrap', 'This is Gulabganj', 'Tap any place on the board to visit it and see who is there.'],
+    ['.ib-loc.has', 'Something is happening here', 'A glowing ring means a story. Gold is the main story: miss it and it happens without you.'],
+    ['.tokens', '3 moves a day', 'Each kulhad is one visit. When they run out, the afternoon is over.'],
+    ['[data-act="close"]', 'Close for the day', 'Done? Close the shop to see the day’s hisaab and sleep.'],
+    ...(mobile ? [['.tabs', 'Your three screens', 'Tapri: your stall. Gulabganj: the town. Diary: promises and notes.']] : []),
+  ];
+  if (k === 'hisaab') return [['[data-act="hisaab"]', 'The day is done', 'Open the ledger to see takings, costs and how people feel. Then sleep.']];
+  return [];
+}
+let coachLive = false;
+addEventListener('pointerdown', () => { U.lastInput = Date.now(); }, { capture: true });
+addEventListener('keydown', () => { U.lastInput = Date.now(); }, { capture: true });
+function maybeCoach(tries = 0) {
+  if (coachLive || U.screen !== 'game') return;
+  const k = coachKey(); if ((META.coach || {})[k]) return;
+  if (G.day !== 1) return; // auto-show only on the first day; the ? button replays it any time
+  if ((k === 'prep' && G.step !== 'prep') || (k === 'board' && G.phase !== 'explore') || k === 'hisaab') return;
+  const blocked = document.querySelector('.modal-back, .scene-overlay, .sheet, .curtain, .svc, .svc-intro, .svc-result, .bhav') || U.busy;
+  if (blocked) { if (tries < 40) setTimeout(() => maybeCoach(tries + 1), 400); return; }
+  if (!isWide()) { const want = k === 'prep' ? 'tapri' : 'board'; if (U.tab !== want) return; }
+  // wait for a quiet moment: never pop up while the player is tapping something
+  if (Date.now() - (U.lastInput || 0) < 1500) { if (tries < 40) setTimeout(() => maybeCoach(tries + 1), 500); return; }
+  setTimeout(() => { if (Date.now() - (U.lastInput || 0) < 1500 || U.screen !== 'game' || coachKey() !== k) return maybeCoach(tries + 1); if (!document.querySelector('.modal-back, .scene-overlay, .sheet, .curtain, .svc, .svc-result')) coach(k); }, 400);
+}
+function coach(k, force = false) {
+  if (coachLive) return;
+  if (!isWide() && force) { const want = k === 'prep' ? 'tapri' : k === 'board' ? 'board' : U.tab; if (U.tab !== want) { U.tab = want; render(); } }
+  const steps = coachSteps(k).filter(([sel]) => { const el = document.querySelector(sel); return el && el.getClientRects().length; });
+  if (!steps.length) return;
+  coachLive = true;
+  const el = document.createElement('div'); el.className = 'coach'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Guide');
+  el.innerHTML = `<div class="coach-hole"></div><div class="coach-tip"><div class="ct-top"><span class="ct-n"></span><button class="ct-skip" data-coach="skip">Skip guide</button></div><h4></h4><p></p><div class="ct-dots"></div><div class="ct-btns"><button class="btn small" data-coach="back">Back</button><button class="btn primary small" data-coach="next">Next</button></div></div>`;
+  document.body.appendChild(el);
+  const hole = el.querySelector('.coach-hole'), tip = el.querySelector('.coach-tip');
+  let i = 0;
+  const place = () => {
+    const [sel, h, t] = steps[i]; const tgt = document.querySelector(sel); if (!tgt) return;
+    tgt.scrollIntoView({ block: 'center', behavior: 'instant' });
+    requestAnimationFrame(() => {
+      const r = tgt.getBoundingClientRect(), pad = 8;
+      Object.assign(hole.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+      tip.querySelector('h4').textContent = h; tip.querySelector('p').textContent = t;
+      tip.querySelector('.ct-n').textContent = `${i + 1} / ${steps.length}`;
+      tip.querySelector('.ct-dots').innerHTML = steps.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
+      tip.querySelector('[data-coach="back"]').style.visibility = i ? 'visible' : 'hidden';
+      tip.querySelector('[data-coach="next"]').textContent = i === steps.length - 1 ? 'Got it' : 'Next';
+      const tw = Math.min(340, innerWidth - 24); tip.style.width = tw + 'px';
+      const th = tip.offsetHeight || 190, gap = pad + 14, W = innerWidth, H = innerHeight;
+      let top, left, mode;
+      if (r.bottom + gap + th < H - 8) { mode = 'below'; top = r.bottom + gap; }
+      else if (r.top - gap - th > 8) { mode = 'above'; top = r.top - gap - th; }
+      if (mode) left = Math.min(Math.max(12, r.left + r.width / 2 - tw / 2), W - tw - 12);
+      else if (W - r.right - pad > tw + 24) { mode = 'side'; left = r.right + pad + 14; top = Math.min(Math.max(8, r.top + r.height / 2 - th / 2), H - th - 8); }
+      else if (r.left - pad > tw + 24) { mode = 'side'; left = r.left - pad - 14 - tw; top = Math.min(Math.max(8, r.top + r.height / 2 - th / 2), H - th - 8); }
+      else { mode = 'over'; left = Math.min(Math.max(12, r.left + r.width / 2 - tw / 2), W - tw - 12); top = Math.max(8, H - th - 12); }
+      Object.assign(tip.style, { top: top + 'px', left: left + 'px' });
+      tip.classList.toggle('up', mode === 'above'); tip.classList.toggle('noarrow', mode === 'side' || mode === 'over');
+      tip.style.setProperty('--ax', Math.min(Math.max(20, r.left + r.width / 2 - left), tw - 20) + 'px');
+      tip.querySelector('[data-coach="next"]').focus({ preventScroll: true });
+    });
+  };
+  const end = () => { el.remove(); coachLive = false; META.coach = { ...(META.coach || {}), [k]: true }; saveMeta(); removeEventListener('resize', place); };
+  el.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-coach]')?.dataset.coach; if (!a) return;
+    play('tap');
+    if (a === 'skip') { META.coach = { ...(META.coach || {}), prep: true, board: true, hisaab: true }; return end(); }
+    if (a === 'back') { i = Math.max(0, i - 1); return place(); }
+    if (i >= steps.length - 1) return end();
+    i++; place();
+  });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') el.querySelector('[data-coach="skip"]').click(); });
+  addEventListener('resize', place);
+  place();
 }
 
 // ---------- tapri panel ----------
@@ -755,6 +853,7 @@ async function onClick(e) {
   if (d.go) {
     play('tap');
     if (d.go === 'continue') return resume();
+    if (d.go === 'guide') return coach(coachKey(), true);
     if (d.go === 'settings') return settings();
     if (d.go === 'mute') { setMuted(!isMuted()); return render(); }
     if (d.go === 'practice') return practice();
